@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Arrays (Freedom extension) — Freedom BASIC Help</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Arrays (Freedom extension) in Freedom BASIC: _ARRAYCOPY / _ARRAYCOUNT / _ARRAYDIM, _ARRAYFILL / _ARRAYFIND, _ARRAYINSERT / _ARRAYDELETE / _ARRAYUNIQUE, _ARRAYJOIN$ / _ARRAYSPLIT, _ARRAYSORT / _ARRAYREVERSE / _ARRAYSHUFFLE. Syntax, explanation and a runnable example for each, in English and Greek.">
+<link rel="canonical" href="https://freedombasic.github.io/help/arrays_freedom_extension.html">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:1em auto;padding:0 1em;color:#222}
+h1{border-bottom:2px solid #08c}h2{margin-top:1.6em;border-bottom:1px solid #ccc}
+pre{background:#f4f4f4;padding:.6em;overflow:auto;border-left:3px solid #08c}
+pre.out{border-left-color:#2a2;background:#f0f8f0}.syn{font-family:Consolas,monospace;background:#eef;padding:.2em .4em}
+.el{display:none}body.lang-el .el{display:block}body.lang-el .en{display:none}
+nav a{margin-right:.8em}.foot{margin-top:3em;color:#777;font-size:.8em}.bar{float:right}
+.warn{color:#a50}</style><script>function L(l){document.body.className='lang-'+l;try{localStorage.setItem('fblang',l)}catch(e){}}document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fblang');if(s)L(s)}catch(e){}})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);background:var(--bg);
+ line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+ padding:.9rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+.sitebar .sp{margin-left:auto}
+h1{border-bottom:2px solid var(--acc);padding-bottom:.3rem;font-size:1.9rem;letter-spacing:-.02em}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.25rem;
+ scroll-margin-top:1rem}
+a{color:var(--acc)}
+pre{background:#f6f8fa;padding:.75rem .9rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+pre.out{border-left-color:#2a9d4a;background:#f2faf4}
+.syn{font-family:ui-monospace,Consolas,monospace;background:#eef3f8;padding:.15em .45em;
+ border-radius:3px;font-size:.9rem}
+.bar{float:right;font-size:.9rem}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+nav a{margin-right:.8rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}.sitebar .sp{margin-left:0;width:100%}}
+</style>
+<script>try{var s=localStorage.getItem('fblang');if(s)document.documentElement.setAttribute('data-l',s)}catch(e){}</script>
+</head><body class="lang-en">
+<div class="sitebar"><a class="brand" href="../">Freedom BASIC</a>
+<a href="../">Home</a><a href="./">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a>
+<span class="sp"></span><a href="#" onclick="L('en');return false">English</a>
+<a href="#" onclick="L('el');return false">Ελληνικά</a></div><h1>Arrays (Freedom extension)</h1><h2 id="arraycopy_arraycount_arraydim">_ARRAYCOPY / _ARRAYCOUNT / _ARRAYDIM</h2><p><span class="syn">n = _ARRAYCOPY(source(), target()) / _ARRAYCOUNT(a()) / _ARRAYDIM(a())</span></p><div class="en"><p>Freedom Basic extension. _ARRAYCOPY copies all elements of the first array into the second and returns how many were copied (the smaller of the two sizes). _ARRAYCOUNT returns the number of elements. _ARRAYDIM returns the number of dimensions. Tested on the Linux build b678. (_ARRAYCOUNT works since b678.)</p></div><div class="el"><p>Επέκταση του Freedom Basic. Το _ARRAYCOPY αντιγράφει όλα τα στοιχεία του πρώτου πίνακα στον δεύτερο και επιστρέφει πόσα αντιγράφηκαν (το μικρότερο από τα δύο μεγέθη). Το _ARRAYCOUNT επιστρέφει το πλήθος των στοιχείων. Το _ARRAYDIM επιστρέφει το πλήθος των διαστάσεων. Δοκιμή στο Linux build b678. (Το _ARRAYCOUNT δουλεύει από το b678.)</p></div><pre>dim a(4)
+x = _arrayfill(a(), 5)
+dim b(9)
+print _arraycopy(a(), b())
+print _arraycount(a()); &quot; &quot;; _arraydim(a())
+print b(0); &quot; &quot;; b(4); &quot; &quot;; b(5)</pre><pre class="out">5
+5 1
+5 5 0</pre><h2 id="arrayfill_arrayfind">_ARRAYFILL / _ARRAYFIND</h2><p><span class="syn">x = _ARRAYFILL(a(), value) / i = _ARRAYFIND(a(), value)</span></p><div class="en"><p>Freedom Basic extension. _ARRAYFILL sets every element of the array to the value. _ARRAYFIND returns the index of the first element equal to the value, or -1 if it is not found. Tested on the Linux build b678.</p></div><div class="el"><p>Επέκταση του Freedom Basic. Το _ARRAYFILL βάζει σε κάθε στοιχείο του πίνακα την τιμή. Το _ARRAYFIND επιστρέφει τον δείκτη του πρώτου στοιχείου που ισούται με την τιμή, ή -1 αν δεν βρεθεί. Δοκιμή στο Linux build b678.</p></div><pre>dim a(4)
+x = _arrayfill(a(), 7)
+a(3) = 99
+print _arrayfind(a(), 99)
+print _arrayfind(a(), 5)</pre><pre class="out">3
+-1</pre><h2 id="arrayinsert_arraydelete_arrayunique">_ARRAYINSERT / _ARRAYDELETE / _ARRAYUNIQUE</h2><p><span class="syn">x = _ARRAYINSERT(a(), index, value) / _ARRAYDELETE(a(), index) / n = _ARRAYUNIQUE(a())</span></p><div class="en"><p>Freedom Basic extension. The size of the array does not change. _ARRAYINSERT puts the value at the index and pushes the rest one place up (the last element drops off). _ARRAYDELETE removes the element at the index, moves the rest down and leaves an empty last element (0 or &quot;&quot;). _ARRAYUNIQUE removes repeated values, keeps the first of each, fills the end with empty elements and returns how many different values there were. Tested on the Linux build b678.</p></div><div class="el"><p>Επέκταση του Freedom Basic. Το μέγεθος του πίνακα δεν αλλάζει. Το _ARRAYINSERT βάζει την τιμή στη θέση και σπρώχνει τα υπόλοιπα μία θέση πάνω (το τελευταίο στοιχείο χάνεται). Το _ARRAYDELETE αφαιρεί το στοιχείο της θέσης, κατεβάζει τα υπόλοιπα και αφήνει κενό το τελευταίο (0 ή &quot;&quot;). Το _ARRAYUNIQUE αφαιρεί τις επαναλαμβανόμενες τιμές, κρατά την πρώτη από κάθε μία, γεμίζει το τέλος με κενά και επιστρέφει πόσες διαφορετικές τιμές υπήρχαν. Δοκιμή στο Linux build b678.</p></div><pre>dim a(4)
+a(0)=30: a(1)=10: a(2)=30: a(3)=10: a(4)=20
+print _arrayunique(a())
+print a(0); &quot; &quot;; a(1); &quot; &quot;; a(2); &quot; &quot;; a(3); &quot; &quot;; a(4)
+x = _arrayinsert(a(), 1, 99)
+print a(0); &quot; &quot;; a(1); &quot; &quot;; a(2); &quot; &quot;; a(3); &quot; &quot;; a(4)
+x = _arraydelete(a(), 0)
+print a(0); &quot; &quot;; a(1); &quot; &quot;; a(2); &quot; &quot;; a(3); &quot; &quot;; a(4)</pre><pre class="out">3
+30 10 20 0 0
+30 99 10 20 0
+99 10 20 0 0</pre><h2 id="arrayjoin_str_arraysplit">_ARRAYJOIN$ / _ARRAYSPLIT</h2><p><span class="syn">t$ = _ARRAYJOIN$(a(), delimiter$) / n = _ARRAYSPLIT(text$, delimiter$, a$())</span></p><div class="en"><p>Freedom Basic extension, working since b678 (before they did nothing). _ARRAYJOIN$ joins all elements of the array into one string with the delimiter between them. _ARRAYSPLIT cuts the text at every delimiter and puts the pieces into the string array (it must be dimensioned large enough; unused elements become empty) and returns how many pieces were stored. _STRJOIN$ and _STRSPLIT do the same. Tested on the Linux build b678.</p></div><div class="el"><p>Επέκταση του Freedom Basic, δουλεύουν από το b678 (πριν δεν έκαναν τίποτα). Το _ARRAYJOIN$ ενώνει όλα τα στοιχεία του πίνακα σε ένα string με τον οριοθέτη ανάμεσά τους. Το _ARRAYSPLIT κόβει το κείμενο σε κάθε οριοθέτη και βάζει τα κομμάτια στον πίνακα strings (πρέπει να έχει αρκετό μέγεθος· τα αχρησιμοποίητα στοιχεία γίνονται κενά) και επιστρέφει πόσα κομμάτια αποθηκεύτηκαν. Τα _STRJOIN$ και _STRSPLIT κάνουν το ίδιο. Δοκιμή στο Linux build b678.</p></div><pre>dim s$(2)
+s$(0) = &quot;x&quot;: s$(1) = &quot;y&quot;: s$(2) = &quot;z&quot;
+print _arrayjoin$(s$(), &quot;-&quot;)
+dim t$(4)
+n = _arraysplit(&quot;a,b,c&quot;, &quot;,&quot;, t$())
+print n; &quot; &quot;; t$(0); t$(1); t$(2)</pre><pre class="out">x-y-z
+3 abc</pre><h2 id="arraysort_arrayreverse_arrayshuffle">_ARRAYSORT / _ARRAYREVERSE / _ARRAYSHUFFLE</h2><p><span class="syn">x = _ARRAYSORT(a()) / _ARRAYREVERSE(a()) / _ARRAYSHUFFLE(a())</span></p><div class="en"><p>Freedom Basic extension. Work on a whole array, passed as a() . _ARRAYSORT sorts it from smallest to largest (strings alphabetically), _ARRAYREVERSE reverses the order, _ARRAYSHUFFLE puts the elements in random order. They are used as functions, so the result (0) goes into a dummy variable. Tested on the Linux build b678.</p></div><div class="el"><p>Επέκταση του Freedom Basic. Δουλεύουν σε ολόκληρο πίνακα, που δίνεται ως a() . Το _ARRAYSORT τον ταξινομεί από το μικρότερο στο μεγαλύτερο (τα strings αλφαβητικά), το _ARRAYREVERSE αντιστρέφει τη σειρά, το _ARRAYSHUFFLE βάζει τα στοιχεία σε τυχαία σειρά. Χρησιμοποιούνται ως συναρτήσεις, οπότε το αποτέλεσμα (0) πηγαίνει σε μια βοηθητική μεταβλητή. Δοκιμή στο Linux build b678.</p></div><pre>dim a(4)
+a(0)=30: a(1)=10: a(2)=20: a(3)=10: a(4)=40
+x = _arraysort(a())
+print a(0); &quot; &quot;; a(1); &quot; &quot;; a(2); &quot; &quot;; a(3); &quot; &quot;; a(4)
+x = _arrayreverse(a())
+print a(0); &quot; &quot;; a(1); &quot; &quot;; a(2); &quot; &quot;; a(3); &quot; &quot;; a(4)</pre><pre class="out">10 10 20 30 40
+40 30 20 10 10</pre>
+<div class="foot">Freedom Basic help - build 698 - generated 2026-12-30</div></body></html>

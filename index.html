@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Freedom BASIC — a BASIC interpreter and IDE for Windows and Linux</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Freedom BASIC is a BASIC interpreter and IDE for Windows and Linux. Write real windows, graphics, sound, files and SQLite in plain BASIC, press F5, and it runs — or build a standalone .exe. Includes a visual form designer and a QB64-compatible mode.">
+<link rel="canonical" href="https://freedombasic.github.io/">
+<meta property="og:title" content="Freedom BASIC — a BASIC interpreter and IDE">
+<meta property="og:description" content="Real windows, graphics, sound and SQLite from plain BASIC. Windows and Linux. Free to try.">
+<meta property="og:image" content="https://freedombasic.github.io/images/ide.png">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);line-height:1.65;font-size:17px;
+ -webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;padding:.9rem 0;
+ margin-bottom:2rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;text-decoration:none;color:var(--ink);font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+a{color:var(--acc)}
+h1{font-size:2.4rem;margin:.2em 0 .1em;letter-spacing:-.03em}
+.lede{font-size:1.2rem;color:var(--mut);margin-top:0}
+h2{margin-top:3rem;font-size:1.3rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.8rem 0}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;
+ padding:.6rem 1.15rem;border-radius:6px;font-weight:600;font-size:.97rem}
+.btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.shot{width:100%;border:1px solid var(--line);border-radius:6px;margin:.5rem 0}
+figcaption{color:var(--mut);font-size:.88rem;margin-bottom:1rem}
+pre{background:#f6f8fa;padding:.8rem 1rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border:1px solid var(--line);padding:.45rem .7rem;text-align:left}
+th{background:#f6f8fa}
+.feat{margin:.9rem 0}
+.feat b{color:var(--ink)}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.9rem}.lede{font-size:1.05rem}}
+</style>
+</head>
+<body>
+
+<div class="sitebar"><a class="brand" href="./">Freedom BASIC</a>
+<a href="help/">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://github.com/FreedomBasic/freedombasic">GitHub</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a></div>
+
+<h1>Freedom BASIC</h1>
+<p class="lede">A BASIC interpreter and IDE for Windows and Linux. Write a program, press F5, and it
+runs — or build it into a standalone <code>.exe</code>.</p>
+
+<div class="cta">
+<a class="btn" href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a class="btn alt" href="help/">Read the help</a>
+<a class="btn alt" href="https://guslouk.itch.io/chase-the-dots">Play a game made with it</a>
+</div>
+
+<figure>
+<img class="shot" src="images/ide.png" alt="The Freedom BASIC IDE: two files open with syntax colouring, editor tabs, a document minimap and a statement list">
+<figcaption>The IDE: syntax colouring, editor tabs, a minimap, and the statement list below.
+The program on screen prints text in nine languages — Freedom BASIC handles Unicode throughout.</figcaption>
+</figure>
+
+<h2>A small program</h2>
+<p>A window with a button, start to finish:</p>
+<pre>nomainwin
+statictext #main.msg, "Press the button", 30, 30, 200, 20
+button #main.hi, "Say hello", [hello], UL, 30, 60, 120, 28
+open "My first window" for window as #main
+#main "trapclose [quit]"
+wait
+
+[hello]
+    #main.msg "Hello from Freedom BASIC!"
+    wait
+
+[quit]
+    close #main
+    end</pre>
+<p>That is the whole thing. No project file, no imports, no compiler flags.</p>
+
+<h2>What you get</h2>
+<p class="feat"><b>The language</b> — a classic, easy-to-read BASIC dialect. No semicolons to forget,
+no boilerplate, no build system. Variables, loops, subroutines, arrays, string handling, file I/O.</p>
+<p class="feat"><b>Real GUI programs</b> — windows, buttons, text boxes, list boxes, menus, dialogs.
+Not a console emulator: actual native windows.</p>
+<p class="feat"><b>Graphics and sound</b> — drawing, sprites, images, colour, timers.</p>
+<p class="feat"><b>An IDE that helps</b> — syntax colouring, a choice of editor background colour,
+auto-complete, auto-indent, find and replace, editor tabs, a side-by-side split view, a document
+minimap, and a source-level debugger that steps through <i>your</i> code, not machine code.</p>
+<p class="feat"><b>Freedom Designer</b> — draw your window with the mouse; it writes the form code for
+you, so you only write what the program actually does.</p>
+<p class="feat"><b>Two dialects</b> — its own classic BASIC, and a QB64 mode so QB64 programs run here too.</p>
+<p class="feat"><b>Databases and the web</b> — built-in SQLite, and an HTTP client for talking to web services.</p>
+
+<h2>Platforms</h2>
+<table>
+<tr><th>Platform</th><th>Status</th></tr>
+<tr><td>Windows (64-bit and 32-bit)</td><td>Released — Windows 8 or newer</td></tr>
+<tr><td>Linux</td><td>Released</td></tr>
+<tr><td>Web (FRunBasic)</td><td>In development</td></tr>
+<tr><td>macOS</td><td>Experimental, not released yet</td></tr>
+</table>
+
+<h2>Help</h2>
+<p>Every command and function is documented with syntax, an explanation and a runnable example,
+in <b>English and Greek</b>: <a href="help/">read the help online</a>. It also ships with every
+release and opens with F1 in the IDE.</p>
+
+<h2>Price</h2>
+<p>Free to try for one year: full features, including <code>.exe</code> creation. After that,
+programs up to 1800 lines and no <code>.exe</code> creation, unless you have a license (not on sale yet).</p>
+
+<h2>Community</h2>
+<p>Questions, bug reports and ideas: <a href="https://discord.gg/PyZCR5UdXD">the Discord server</a>.
+The source code is private; for access, get in touch there.</p>
+
+<div class="foot">Freedom BASIC — made by Guslouk.
+<a href="https://github.com/FreedomBasic/freedombasic">GitHub</a> ·
+<a href="help/">Help</a> ·
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a></div>
+
+</body>
+</html>

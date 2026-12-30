@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>System — Freedom BASIC Help</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="System in Freedom BASIC: CHAIN, DRIVES$, DUMP, PRINTERDIALOG, READJOYSTICK, TRACE. Syntax, explanation and a runnable example for each, in English and Greek.">
+<link rel="canonical" href="https://freedombasic.github.io/help/system.html">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:1em auto;padding:0 1em;color:#222}
+h1{border-bottom:2px solid #08c}h2{margin-top:1.6em;border-bottom:1px solid #ccc}
+pre{background:#f4f4f4;padding:.6em;overflow:auto;border-left:3px solid #08c}
+pre.out{border-left-color:#2a2;background:#f0f8f0}.syn{font-family:Consolas,monospace;background:#eef;padding:.2em .4em}
+.el{display:none}body.lang-el .el{display:block}body.lang-el .en{display:none}
+nav a{margin-right:.8em}.foot{margin-top:3em;color:#777;font-size:.8em}.bar{float:right}
+.warn{color:#a50}</style><script>function L(l){document.body.className='lang-'+l;try{localStorage.setItem('fblang',l)}catch(e){}}document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fblang');if(s)L(s)}catch(e){}})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);background:var(--bg);
+ line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+ padding:.9rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+.sitebar .sp{margin-left:auto}
+h1{border-bottom:2px solid var(--acc);padding-bottom:.3rem;font-size:1.9rem;letter-spacing:-.02em}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.25rem;
+ scroll-margin-top:1rem}
+a{color:var(--acc)}
+pre{background:#f6f8fa;padding:.75rem .9rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+pre.out{border-left-color:#2a9d4a;background:#f2faf4}
+.syn{font-family:ui-monospace,Consolas,monospace;background:#eef3f8;padding:.15em .45em;
+ border-radius:3px;font-size:.9rem}
+.bar{float:right;font-size:.9rem}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+nav a{margin-right:.8rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}.sitebar .sp{margin-left:0;width:100%}}
+</style>
+<script>try{var s=localStorage.getItem('fblang');if(s)document.documentElement.setAttribute('data-l',s)}catch(e){}</script>
+</head><body class="lang-en">
+<div class="sitebar"><a class="brand" href="../">Freedom BASIC</a>
+<a href="../">Home</a><a href="./">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a>
+<span class="sp"></span><a href="#" onclick="L('en');return false">English</a>
+<a href="#" onclick="L('el');return false">Ελληνικά</a></div><h1>System</h1><h2 id="chain">CHAIN</h2><p><span class="syn">CHAIN &quot;file.bas&quot;</span></p><div class="en"><p>Liberty BASIC command. Ends the current program and starts another one. Fixed in build 673 (before, the current program just stopped). Tested on the Linux build b673: a program that printed &quot;start&quot; and then called CHAIN printed &quot;chained ok&quot; from the second program. On Windows the second program is started in its own process (like RUN); the first attempt in b673 opened an empty IDE (fixed). Tested on Windows b677: the second program opened in its own window and the first program ended. The second program replaces the first, so close it before running the first again.</p></div><div class="el"><p>Εντολή του Liberty BASIC. Τερματίζει το τρέχον πρόγραμμα και ξεκινά ένα άλλο. Διορθώθηκε στο build 673 (πριν, το τρέχον πρόγραμμα απλώς σταματούσε). Δοκιμή στο Linux build b673: πρόγραμμα που τύπωσε &quot;start&quot; και μετά κάλεσε CHAIN, τύπωσε &quot;chained ok&quot; από το δεύτερο πρόγραμμα. Στα Windows το δεύτερο πρόγραμμα ξεκινά στη δική του διεργασία (όπως το RUN)· η πρώτη προσπάθεια στο b673 άνοιξε κενό IDE (διορθώθηκε). Δοκιμή στα Windows b677: το δεύτερο πρόγραμμα άνοιξε σε δικό του παράθυρο και το πρώτο τερματίστηκε. Το δεύτερο παίρνει τη θέση του πρώτου, οπότε κλείσ&#x27; το πριν τρέξεις ξανά το πρώτο.</p></div><pre>print &quot;start&quot;
+chain &quot;second.bas&quot;</pre><p class="warn"><i>Not run in the automatic check: needs a second program file</i></p><h2 id="drives_str">DRIVES$</h2><p><span class="syn">DRIVES$</span></p><div class="en"><p>Liberty BASIC function. Returns the drive letters of the computer as one string. On the Linux build it returns &quot;c:&quot; (there are no drive letters on Linux). Tested on Windows b673: it returned the real drive letters of the computer.</p></div><div class="el"><p>Συνάρτηση του Liberty BASIC. Επιστρέφει τα γράμματα των δίσκων του υπολογιστή σε ένα string. Στο Linux build επιστρέφει &quot;c:&quot; (δεν υπάρχουν γράμματα δίσκων στο Linux). Δοκιμή στα Windows b673: επέστρεψε τα πραγματικά γράμματα δίσκων του υπολογιστή.</p></div><pre>print drives$</pre><pre class="out">c:</pre><h2 id="dump">DUMP</h2><p><span class="syn">DUMP</span></p><div class="en"><p>Liberty BASIC command (debugging). Prints a list of the current variables and their values, plus the window size, to the main window. Tested on the Linux build b673 (variables A=5 and B$=&quot;hi&quot; appeared in the list).</p></div><div class="el"><p>Εντολή του Liberty BASIC (αποσφαλμάτωση). Τυπώνει στο κύριο παράθυρο τη λίστα των τρεχουσών μεταβλητών και των τιμών τους, μαζί με το μέγεθος του παραθύρου. Δοκιμή στο Linux build b673 (οι μεταβλητές A=5 και B$=&quot;hi&quot; εμφανίστηκαν στη λίστα).</p></div><pre>a = 5
+b$ = &quot;hi&quot;
+dump</pre><p class="warn"><i>Not run in the automatic check: output also lists window details that differ per system</i></p><h2 id="printerdialog">PRINTERDIALOG</h2><p><span class="syn">PRINTERDIALOG &quot;prompt&quot;, result$</span></p><div class="en"><p>Liberty BASIC command. Opens the Windows print dialog (printer, pages, copies). The answer goes into the variable. Tested on Windows b673: the dialog opened and after OK the variable held &quot;ok&quot;. The value after Cancel was not checked.</p></div><div class="el"><p>Εντολή του Liberty BASIC. Ανοίγει το παράθυρο εκτύπωσης των Windows (εκτυπωτής, σελίδες, αντίτυπα). Η απάντηση μπαίνει στη μεταβλητή. Δοκιμή στα Windows b673: το παράθυρο άνοιξε και μετά το OK η μεταβλητή είχε &quot;ok&quot;. Η τιμή μετά το Cancel δεν ελέγχθηκε.</p></div><pre>printerdialog &quot;Choose a printer&quot;, pr$
+print pr$</pre><p class="warn"><i>Not run in the automatic check: needs Windows and a printer dialog</i></p><h2 id="readjoystick">READJOYSTICK</h2><p><span class="syn">READJOYSTICK 1</span></p><div class="en"><p>Liberty BASIC command. Reads joystick 1 into the variables Joy1x, Joy1y and Joy1button1. Tested on Windows b673 with no joystick attached: the command was accepted and the values were 0. Not tested with a real joystick.</p></div><div class="el"><p>Εντολή του Liberty BASIC. Διαβάζει το joystick 1 στις μεταβλητές Joy1x, Joy1y και Joy1button1. Δοκιμή στα Windows b673 χωρίς joystick: η εντολή έγινε δεκτή και οι τιμές ήταν 0. Δεν δοκιμάστηκε με πραγματικό joystick.</p></div><pre>readjoystick 1
+print Joy1x; &quot; &quot;; Joy1y; &quot; &quot;; Joy1button1</pre><p class="warn"><i>Not run in the automatic check: needs a window</i></p><h2 id="trace">TRACE</h2><p><span class="syn">TRACE n</span></p><div class="en"><p>Liberty BASIC command (debugging). Freedom Basic accepts TRACE 0, TRACE 1 and TRACE 2 so old programs still run, but it prints nothing and changes nothing: use the debugger of the IDE instead. Added in build 673; tested on the Linux build.</p></div><div class="el"><p>Εντολή του Liberty BASIC (αποσφαλμάτωση). Το Freedom Basic δέχεται TRACE 0, TRACE 1 και TRACE 2 ώστε τα παλιά προγράμματα να τρέχουν, αλλά δεν τυπώνει ούτε αλλάζει τίποτα: χρησιμοποίησε τον debugger του IDE. Προστέθηκε στο build 673· δοκιμάστηκε στο Linux.</p></div><pre>trace 1
+print &quot;x&quot;
+trace 0
+print &quot;y&quot;</pre><pre class="out">x
+y</pre>
+<div class="foot">Freedom Basic help - build 698 - generated 2026-12-30</div></body></html>

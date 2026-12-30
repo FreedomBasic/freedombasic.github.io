@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>IDE — Freedom BASIC Help</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="IDE in Freedom BASIC: Editor tabs (IDE), Minimap (IDE), Resizable output box (IDE), Split editor (IDE). Syntax, explanation and a runnable example for each, in English and Greek.">
+<link rel="canonical" href="https://freedombasic.github.io/help/ide.html">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:1em auto;padding:0 1em;color:#222}
+h1{border-bottom:2px solid #08c}h2{margin-top:1.6em;border-bottom:1px solid #ccc}
+pre{background:#f4f4f4;padding:.6em;overflow:auto;border-left:3px solid #08c}
+pre.out{border-left-color:#2a2;background:#f0f8f0}.syn{font-family:Consolas,monospace;background:#eef;padding:.2em .4em}
+.el{display:none}body.lang-el .el{display:block}body.lang-el .en{display:none}
+nav a{margin-right:.8em}.foot{margin-top:3em;color:#777;font-size:.8em}.bar{float:right}
+.warn{color:#a50}</style><script>function L(l){document.body.className='lang-'+l;try{localStorage.setItem('fblang',l)}catch(e){}}document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fblang');if(s)L(s)}catch(e){}})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);background:var(--bg);
+ line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+ padding:.9rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+.sitebar .sp{margin-left:auto}
+h1{border-bottom:2px solid var(--acc);padding-bottom:.3rem;font-size:1.9rem;letter-spacing:-.02em}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.25rem;
+ scroll-margin-top:1rem}
+a{color:var(--acc)}
+pre{background:#f6f8fa;padding:.75rem .9rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+pre.out{border-left-color:#2a9d4a;background:#f2faf4}
+.syn{font-family:ui-monospace,Consolas,monospace;background:#eef3f8;padding:.15em .45em;
+ border-radius:3px;font-size:.9rem}
+.bar{float:right;font-size:.9rem}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+nav a{margin-right:.8rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}.sitebar .sp{margin-left:0;width:100%}}
+</style>
+<script>try{var s=localStorage.getItem('fblang');if(s)document.documentElement.setAttribute('data-l',s)}catch(e){}</script>
+</head><body class="lang-en">
+<div class="sitebar"><a class="brand" href="../">Freedom BASIC</a>
+<a href="../">Home</a><a href="./">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a>
+<span class="sp"></span><a href="#" onclick="L('en');return false">English</a>
+<a href="#" onclick="L('el');return false">Ελληνικά</a></div><h1>IDE</h1><h2 id="editor_tabs_ide">Editor tabs (IDE)</h2><p><span class="syn">File &gt; New (Ctrl+N)  |  File &gt; Open (Ctrl+O)  |  File &gt; Close tab (Ctrl+W)</span></p><div class="en"><p>The editor keeps every open file in its own tab, shown in a strip above the text. File &gt; New and File &gt; Open (also Recent files and the file browser) open a tab; a file that is already open is only shown. Close a tab with Ctrl+W, the × on the tab, or a middle click. A `*` after the name means unsaved changes; closing the tab or the program then asks whether to save. Each tab keeps its own undo history, breakpoints, caret and scroll position. Run, Compile and Save work on the tab that is shown. Added 2026-12-24 (Windows IDE).</p></div><div class="el"><p>Ο editor κρατά κάθε ανοιχτό αρχείο σε δική του καρτέλα, που φαίνεται σε μια λωρίδα πάνω από το κείμενο. Το File &gt; New και το File &gt; Open (και τα Recent files και ο browser αρχείων) ανοίγουν καρτέλα· ένα αρχείο που είναι ήδη ανοιχτό απλά εμφανίζεται. Κλείνεις μια καρτέλα με Ctrl+W, με το × πάνω της ή με μεσαίο κλικ. Ένα `*` μετά το όνομα σημαίνει μη αποθηκευμένες αλλαγές· στο κλείσιμο της καρτέλας ή του προγράμματος ρωτά αν θα αποθηκεύσει. Κάθε καρτέλα έχει δικό της undo, breakpoints, δρομέα και θέση scroll. Τα Run, Compile και Save δουλεύουν στην καρτέλα που φαίνεται. Προστέθηκε 24-12-2026 (IDE Windows).</p></div><pre>print &quot;Open several files, each one gets its own tab&quot;</pre><p class="warn"><i>Not run in the automatic check: IDE feature</i></p><h2 id="minimap_ide">Minimap (IDE)</h2><p><span class="syn">strip at the right edge of the editor</span></p><div class="en"><p>A thin strip at the right edge of the editor shows a small picture of the whole program, with the part you see marked. Click or drag on it to jump quickly to any place in a long program; the mouse wheel over the strip scrolls as usual. Comment lines are drawn in the comment colour. Every pane of the split editor has its own strip. Added 2026-12-24 (Windows IDE).</p></div><div class="el"><p>Μια λεπτή λωρίδα στη δεξιά άκρη του editor δείχνει μικρογραφία ολόκληρου του προγράμματος, με σημειωμένο το τμήμα που βλέπεις. Κάνε κλικ ή σύρε πάνω της για να πας γρήγορα οπουδήποτε σε μεγάλο πρόγραμμα· ο τροχός του ποντικιού πάνω της κάνει scroll κανονικά. Οι γραμμές σχολίων ζωγραφίζονται με το χρώμα των σχολίων. Κάθε μέρος του split editor έχει τη δική του λωρίδα. Προστέθηκε 24-12-2026 (IDE Windows).</p></div><pre>print &quot;Minimap: strip at the right edge of the editor&quot;</pre><p class="warn"><i>Not run in the automatic check: IDE feature</i></p><h2 id="resizable_output_box_ide">Resizable output box (IDE)</h2><p><span class="syn">drag the bar between the editor and the output box</span></p><div class="en"><p>Drag the bar between the editor and the output box up or down to change how much room each gets. The output box always keeps at least 3 lines. Added 2026-12-24 (Windows IDE).</p></div><div class="el"><p>Σύρε τη γραμμή ανάμεσα στον editor και το πλαίσιο εξόδου πάνω ή κάτω για να αλλάξεις πόσο χώρο παίρνει το καθένα. Το πλαίσιο εξόδου κρατά πάντα τουλάχιστον 3 γραμμές. Προστέθηκε 24-12-2026 (IDE Windows).</p></div><pre>print &quot;Drag the bar above the output box&quot;</pre><p class="warn"><i>Not run in the automatic check: IDE feature</i></p><h2 id="split_editor_ide">Split editor (IDE)</h2><p><span class="syn">View &gt; Split editor (Ctrl+Backslash)</span></p><div class="en"><p>Shows two editors side by side with a divider you can drag. Click in a pane to make it the active one; the tab strip above chooses what that pane shows, so one pane can show the main program and the other an include file, or both can show the same file at different places (a change in one pane appears in the other at once). Run, Save, Find and the debugger work on the active pane. Use the same command again to go back to one editor. Added 2026-12-24 (Windows IDE).</p></div><div class="el"><p>Δείχνει δύο editors δίπλα-δίπλα με διαχωριστή που σέρνεται. Κάνε κλικ σε ένα μέρος για να γίνει το ενεργό· η λωρίδα καρτελών από πάνω διαλέγει τι δείχνει αυτό το μέρος, οπότε το ένα μπορεί να δείχνει το κύριο πρόγραμμα και το άλλο ένα αρχείο include, ή και τα δύο το ίδιο αρχείο σε διαφορετικά σημεία (μια αλλαγή στο ένα φαίνεται αμέσως στο άλλο). Τα Run, Save, Find και ο debugger δουλεύουν στο ενεργό μέρος. Με την ίδια εντολή γυρίζεις σε έναν editor. Προστέθηκε 24-12-2026 (IDE Windows).</p></div><pre>print &quot;View &gt; Split editor (Ctrl+Backslash)&quot;</pre><p class="warn"><i>Not run in the automatic check: IDE feature</i></p>
+<div class="foot">Freedom Basic help - build 698 - generated 2026-12-30</div></body></html>

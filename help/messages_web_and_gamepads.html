@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Messages, web and gamepads — Freedom BASIC Help</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Messages, web and gamepads in Freedom BASIC: GAMEPADS / PADBUTTON / PADAXIS / PADNAME$ / PADRUMBLE, HTTPLISTEN / HTTPREQUEST$ / HTTPRESPOND / HTTPSTOP, JSONGET$ / JSONTYPE$ / JSONCOUNT / JSONKEY$, JSONSET$ / JSONDEL$ / JSONSTR$, LATESTVERSION$, MAKELIB (.fbl libraries), PIPEOPEN / PIPEREAD$ / PIPESEND / PIPECLOSE. Syntax, explanation and a runnable example for each, in English and Greek.">
+<link rel="canonical" href="https://freedombasic.github.io/help/messages_web_and_gamepads.html">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:1em auto;padding:0 1em;color:#222}
+h1{border-bottom:2px solid #08c}h2{margin-top:1.6em;border-bottom:1px solid #ccc}
+pre{background:#f4f4f4;padding:.6em;overflow:auto;border-left:3px solid #08c}
+pre.out{border-left-color:#2a2;background:#f0f8f0}.syn{font-family:Consolas,monospace;background:#eef;padding:.2em .4em}
+.el{display:none}body.lang-el .el{display:block}body.lang-el .en{display:none}
+nav a{margin-right:.8em}.foot{margin-top:3em;color:#777;font-size:.8em}.bar{float:right}
+.warn{color:#a50}</style><script>function L(l){document.body.className='lang-'+l;try{localStorage.setItem('fblang',l)}catch(e){}}document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fblang');if(s)L(s)}catch(e){}})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);background:var(--bg);
+ line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+ padding:.9rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+.sitebar .sp{margin-left:auto}
+h1{border-bottom:2px solid var(--acc);padding-bottom:.3rem;font-size:1.9rem;letter-spacing:-.02em}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.25rem;
+ scroll-margin-top:1rem}
+a{color:var(--acc)}
+pre{background:#f6f8fa;padding:.75rem .9rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+pre.out{border-left-color:#2a9d4a;background:#f2faf4}
+.syn{font-family:ui-monospace,Consolas,monospace;background:#eef3f8;padding:.15em .45em;
+ border-radius:3px;font-size:.9rem}
+.bar{float:right;font-size:.9rem}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+nav a{margin-right:.8rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}.sitebar .sp{margin-left:0;width:100%}}
+</style>
+<script>try{var s=localStorage.getItem('fblang');if(s)document.documentElement.setAttribute('data-l',s)}catch(e){}</script>
+</head><body class="lang-en">
+<div class="sitebar"><a class="brand" href="../">Freedom BASIC</a>
+<a href="../">Home</a><a href="./">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a>
+<span class="sp"></span><a href="#" onclick="L('en');return false">English</a>
+<a href="#" onclick="L('el');return false">Ελληνικά</a></div><h1>Messages, web and gamepads</h1><h2 id="gamepads_padbutton_padaxis_padname_str_padrumble">GAMEPADS / PADBUTTON / PADAXIS / PADNAME$ / PADRUMBLE</h2><p><span class="syn">n = GAMEPADS() / b = PADBUTTON(pad, button) / a = PADAXIS(pad, axis) / n$ = PADNAME$(pad) / PADRUMBLE pad, low [, high [, ms]]</span></p><div class="en"><p>Game controllers with rumble (Freedom extension, both modes, added 2026-12-21). GAMEPADS() gives how many are connected; pads are numbered from 1. PADBUTTON gives 1 while a button is held: 1 A, 2 B, 3 X, 4 Y, 5 Back, 6 Guide, 7 Start, 8 left stick, 9 right stick, 10 LB, 11 RB, 12 up, 13 down, 14 left, 15 right. PADAXIS: 1 left X, 2 left Y, 3 right X, 4 right Y (-32768..32767, down and right are positive), 5 LT, 6 RT (0..32767). PADRUMBLE shakes the pad: low and high are the strength of the two motors in percent (0..100, high = low when left out) for ms milliseconds (500 when left out). A missing pad gives 0 / &quot;&quot; and no error. Linux uses SDL3 (most USB and Bluetooth pads); Windows uses XInput (Xbox-type pads, up to 4; the Guide button is not reported). Older Liberty `readjoystick` and QB `STICK`/`STRIG` still work. Idea from BazzBasic.</p></div><div class="el"><p>Χειριστήρια παιχνιδιών με δόνηση (επέκταση του Freedom, και στους δύο τρόπους, από 21-12-2026). Το GAMEPADS() δίνει πόσα είναι συνδεδεμένα· αριθμούνται από το 1. Το PADBUTTON δίνει 1 όσο ένα κουμπί είναι πατημένο: 1 A, 2 B, 3 X, 4 Y, 5 Back, 6 Guide, 7 Start, 8 αριστερό stick, 9 δεξί stick, 10 LB, 11 RB, 12 πάνω, 13 κάτω, 14 αριστερά, 15 δεξιά. PADAXIS: 1 αριστερό X, 2 αριστερό Y, 3 δεξί X, 4 δεξί Y (-32768..32767, κάτω και δεξιά θετικά), 5 LT, 6 RT (0..32767). Το PADRUMBLE κάνει το χειριστήριο να δονείται: low και high η ένταση των δύο μοτέρ σε ποσοστό (0..100, το high = low αν λείπει) για ms χιλιοστά του δευτερολέπτου (500 αν λείπει). Χειριστήριο που λείπει δίνει 0 / &quot;&quot; χωρίς σφάλμα. Στο Linux χρησιμοποιείται το SDL3 (τα περισσότερα USB και Bluetooth χειριστήρια)· στα Windows το XInput (χειριστήρια τύπου Xbox, έως 4· το κουμπί Guide δεν αναφέρεται). Τα παλιά `readjoystick` της Liberty και `STICK`/`STRIG` της QB δουλεύουν όπως πριν. Ιδέα από το BazzBasic.</p></div><pre>print &quot;Gamepads: &quot;; GAMEPADS()
+if GAMEPADS() &gt; 0 then
+  print PADNAME$(1)
+  PADRUMBLE 1, 60, 30, 300
+  print &quot;A = &quot;; PADBUTTON(1, 1); &quot;  left X = &quot;; PADAXIS(1, 1)
+else
+  print &quot;no gamepad connected&quot;
+end if</pre><pre class="out">Gamepads: 0
+no gamepad connected</pre><h2 id="httplisten_httprequest_str_httprespond_httpstop">HTTPLISTEN / HTTPREQUEST$ / HTTPRESPOND / HTTPSTOP</h2><p><span class="syn">HTTPLISTEN port [, &quot;any&quot;] / r$ = HTTPREQUEST$() / HTTPRESPOND status, body$ [, contentType$] / HTTPSTOP</span></p><div class="en"><p>A small web server inside the program (Freedom extension, both modes, added 2026-12-21). HTTPLISTEN starts it on a port of this computer (127.0.0.1); add &quot;any&quot; to accept other computers too (the firewall may ask). HTTPREQUEST$() never waits: it gives &quot;&quot; when nobody asked anything, otherwise &quot;METHOD /path?query&quot; of a new request, which the program must answer with HTTPRESPOND before the next request is taken. While a request is open, HTTPMETHOD$(), HTTPPATH$() (decoded path without the query), HTTPQUERY$(name$) (a value from the query or from a posted form), HTTPBODY$() and HTTPREQHEADER$(name$) describe it. HTTPRESPOND sends the status (200, 404 ...) and the body; without contentType$ a body that starts with { or [ is sent as JSON, anything else as HTML (UTF-8). One request at a time, no HTTPS: meant for local tools, tests and small services (for example a local helper for e-loukakis.gr). HTTPSTOP closes the port. Idea from BazzBasic.</p></div><div class="el"><p>Ένας μικρός web server μέσα στο πρόγραμμα (επέκταση του Freedom, και στους δύο τρόπους, από 21-12-2026). Το HTTPLISTEN τον ξεκινά σε μια θύρα αυτού του υπολογιστή (127.0.0.1)· πρόσθεσε &quot;any&quot; για να δέχεται και άλλους υπολογιστές (μπορεί να ρωτήσει το firewall). Το HTTPREQUEST$() δεν περιμένει ποτέ: δίνει &quot;&quot; όταν κανείς δεν ζήτησε τίποτα, αλλιώς &quot;METHOD /path?query&quot; ενός νέου αιτήματος, το οποίο το πρόγραμμα πρέπει να απαντήσει με HTTPRESPOND πριν παρθεί το επόμενο. Όσο ένα αίτημα είναι ανοιχτό, τα HTTPMETHOD$(), HTTPPATH$() (η διαδρομή χωρίς το query), HTTPQUERY$(name$) (τιμή από το query ή από φόρμα POST), HTTPBODY$() και HTTPREQHEADER$(name$) το περιγράφουν. Το HTTPRESPOND στέλνει τον κωδικό (200, 404 ...) και το σώμα· χωρίς contentType$ ένα σώμα που αρχίζει με { ή [ φεύγει ως JSON, όλα τα άλλα ως HTML (UTF-8). Ένα αίτημα τη φορά, χωρίς HTTPS: για τοπικά εργαλεία, δοκιμές και μικρές υπηρεσίες (για παράδειγμα τοπικός βοηθός για το e-loukakis.gr). Το HTTPSTOP κλείνει τη θύρα. Ιδέα από το BazzBasic.</p></div><pre>HTTPLISTEN 8080
+print &quot;Open http://127.0.0.1:8080/hello?name=Kostas  (/stop ends)&quot;
+do
+  r$ = HTTPREQUEST$()
+  if r$ &lt;&gt; &quot;&quot; then
+    print r$
+    select case HTTPPATH$()
+      case &quot;/hello&quot;
+        HTTPRESPOND 200, &quot;&lt;h1&gt;Hello &quot; + HTTPQUERY$(&quot;name&quot;) + &quot;&lt;/h1&gt;&quot;
+      case &quot;/api&quot;
+        HTTPRESPOND 200, JSONSET$(&quot;{}&quot;, &quot;time&quot;, time$())
+      case &quot;/stop&quot;
+        HTTPRESPOND 200, &quot;bye&quot;
+        exit do
+      case else
+        HTTPRESPOND 404, &quot;not found&quot;
+    end select
+  end if
+  scan
+loop
+HTTPSTOP</pre><p class="warn"><i>Not run in the automatic check: waits for a web browser</i></p><h2 id="jsonget_str_jsontype_str_jsoncount_jsonkey_str">JSONGET$ / JSONTYPE$ / JSONCOUNT / JSONKEY$</h2><p><span class="syn">v$ = JSONGET$(json$, path$) / t$ = JSONTYPE$(json$, path$) / n = JSONCOUNT(json$, path$) / k$ = JSONKEY$(json$, path$, n)</span></p><div class="en"><p>Read JSON text (Freedom extension, both modes, added 2026-12-21). The path walks into the value: `user.name`, `items[2].id` or `items.2.id` (array places count from 0); &quot;&quot; means the whole value. JSONGET$ gives a text value without its quotes (escapes like `\u03ac` become letters), numbers and true/false as written, objects and arrays as JSON text, and &quot;&quot; for a missing path or null. JSONTYPE$ gives object, array, string, number, bool, null or &quot;&quot; (missing). JSONCOUNT gives the number of items of an array or keys of an object. JSONKEY$ gives the n-th key (from 1) of an object; `JSONKEY$(json$, n)` reads the top level. Nothing is kept between calls: the JSON stays in your string. Idea from BazzBasic.</p></div><div class="el"><p>Ανάγνωση κειμένου JSON (επέκταση του Freedom, και στους δύο τρόπους, από 21-12-2026). Η διαδρομή μπαίνει μέσα στην τιμή: `user.name`, `items[2].id` ή `items.2.id` (οι θέσεις πίνακα μετρούν από το 0)· το &quot;&quot; σημαίνει όλη την τιμή. Το JSONGET$ δίνει κείμενο χωρίς τα εισαγωγικά του (τα `\u03ac` γίνονται γράμματα), αριθμούς και true/false όπως είναι γραμμένα, αντικείμενα και πίνακες ως κείμενο JSON, και &quot;&quot; για διαδρομή που λείπει ή για null. Το JSONTYPE$ δίνει object, array, string, number, bool, null ή &quot;&quot; (λείπει). Το JSONCOUNT δίνει πόσα στοιχεία έχει ένας πίνακας ή πόσα κλειδιά ένα αντικείμενο. Το JSONKEY$ δίνει το n-οστό κλειδί (από 1) ενός αντικειμένου· το `JSONKEY$(json$, n)` διαβάζει το πρώτο επίπεδο. Τίποτα δεν κρατιέται ανάμεσα στις κλήσεις: το JSON μένει στο δικό σου string. Ιδέα από το BazzBasic.</p></div><pre>j$ = &quot;{&quot;&quot;shop&quot;&quot;:&quot;&quot;e-loukakis&quot;&quot;,&quot;&quot;items&quot;&quot;:[{&quot;&quot;id&quot;&quot;:7,&quot;&quot;name&quot;&quot;:&quot;&quot;Spoke&quot;&quot;},{&quot;&quot;id&quot;&quot;:9,&quot;&quot;name&quot;&quot;:&quot;&quot;Nipple&quot;&quot;}]}&quot;
+print JSONGET$(j$, &quot;shop&quot;)
+print JSONGET$(j$, &quot;items[1].name&quot;)
+print JSONTYPE$(j$, &quot;items&quot;); &quot; &quot;; JSONCOUNT(j$, &quot;items&quot;)
+for i = 1 to JSONCOUNT(j$, &quot;&quot;)
+  print JSONKEY$(j$, i)
+next i</pre><pre class="out">e-loukakis
+Nipple
+array 2
+shop
+items</pre><h2 id="jsonset_str_jsondel_str_jsonstr_str">JSONSET$ / JSONDEL$ / JSONSTR$</h2><p><span class="syn">j$ = JSONSET$(json$, path$, value$) / j$ = JSONDEL$(json$, path$) / q$ = JSONSTR$(text$)</span></p><div class="en"><p>Change JSON text (Freedom extension, both modes, added 2026-12-21). JSONSET$ returns the JSON with path set to value$; missing objects on the way are made, and an index equal to the length of an array adds to its end. A value$ that is valid JSON on its own (a number, true, false, null, an object, an array or a quoted text) goes in as it is; any other text goes in as a string. To store a number as text, pass JSONSTR$(...). JSONDEL$ returns the JSON without that member. JSONSTR$ makes a quoted JSON string from any text. Start with &quot;&quot; or &quot;{}&quot; for a new object. Idea from BazzBasic.</p></div><div class="el"><p>Αλλαγή κειμένου JSON (επέκταση του Freedom, και στους δύο τρόπους, από 21-12-2026). Το JSONSET$ επιστρέφει το JSON με τη διαδρομή ρυθμισμένη στο value$· τα αντικείμενα που λείπουν στη διαδρομή φτιάχνονται, και θέση ίση με το μήκος ενός πίνακα προσθέτει στο τέλος του. Ένα value$ που είναι μόνο του έγκυρο JSON (αριθμός, true, false, null, αντικείμενο, πίνακας ή κείμενο σε εισαγωγικά) μπαίνει όπως είναι· κάθε άλλο κείμενο μπαίνει ως string. Για να μπει αριθμός ως κείμενο δώσε JSONSTR$(...). Το JSONDEL$ επιστρέφει το JSON χωρίς αυτό το μέλος. Το JSONSTR$ φτιάχνει string JSON σε εισαγωγικά από οποιοδήποτε κείμενο. Ξεκίνα με &quot;&quot; ή &quot;{}&quot; για νέο αντικείμενο. Ιδέα από το BazzBasic.</p></div><pre>j$ = JSONSET$(&quot;&quot;, &quot;name&quot;, &quot;Kostas&quot;)
+j$ = JSONSET$(j$, &quot;age&quot;, 50)
+j$ = JSONSET$(j$, &quot;code&quot;, JSONSTR$(&quot;0042&quot;))
+j$ = JSONSET$(j$, &quot;parts&quot;, &quot;[]&quot;)
+j$ = JSONSET$(j$, &quot;parts[0]&quot;, &quot;spoke&quot;)
+j$ = JSONSET$(j$, &quot;parts[1]&quot;, &quot;rim&quot;)
+j$ = JSONSET$(j$, &quot;address.city&quot;, &quot;Athens&quot;)
+print j$
+print JSONDEL$(j$, &quot;age&quot;)</pre><pre class="out">{&quot;name&quot;:&quot;Kostas&quot;,&quot;age&quot;:50,&quot;code&quot;:&quot;0042&quot;,&quot;parts&quot;:[&quot;spoke&quot;,&quot;rim&quot;],&quot;address&quot;:{&quot;city&quot;:&quot;Athens&quot;}}
+{&quot;name&quot;:&quot;Kostas&quot;,&quot;code&quot;:&quot;0042&quot;,&quot;parts&quot;:[&quot;spoke&quot;,&quot;rim&quot;],&quot;address&quot;:{&quot;city&quot;:&quot;Athens&quot;}}</pre><h2 id="latestversion_str">LATESTVERSION$</h2><p><span class="syn">v$ = LATESTVERSION$(&quot;owner/repo&quot;)</span></p><div class="en"><p>The name of the newest release of a public GitHub project (or its newest tag when it has no releases), for an update check in one line (Freedom extension, both modes, added 2026-12-21). Gives &quot;&quot; when it can not tell (no internet, private project, unknown name); HTTPSTATUS() and HTTPERROR$() then say why. Compare it with your own version text to tell the user that a new version exists. Idea from BazzBasic.</p></div><div class="el"><p>Το όνομα της νεότερης έκδοσης (release) ενός δημόσιου έργου στο GitHub (ή η νεότερη ετικέτα του όταν δεν έχει releases), για έλεγχο ενημέρωσης σε μία γραμμή (επέκταση του Freedom, και στους δύο τρόπους, από 21-12-2026). Δίνει &quot;&quot; όταν δεν μπορεί να το βρει (χωρίς internet, ιδιωτικό έργο, άγνωστο όνομα)· τότε τα HTTPSTATUS() και HTTPERROR$() λένε γιατί. Σύγκρινέ το με το δικό σου κείμενο έκδοσης για να πεις στον χρήστη ότι βγήκε νέα έκδοση. Ιδέα από το BazzBasic.</p></div><pre>myVersion$ = &quot;v0.0.1&quot;
+v$ = LATESTVERSION$(&quot;owner/project&quot;)
+if v$ = &quot;&quot; then
+  print &quot;No answer: &quot;; HTTPSTATUS(); &quot; &quot;; HTTPERROR$()
+else
+  if v$ &lt;&gt; myVersion$ then print &quot;New version: &quot;; v$ else print &quot;Up to date&quot;
+end if</pre><p class="warn"><i>Not run in the automatic check: needs the internet</i></p><h2 id="makelib_fbl_libraries">MAKELIB (.fbl libraries)</h2><p><span class="syn">MAKELIB source$, library$ / &#x27;$INCLUDE:&#x27;library.fbl&#x27;</span></p><div class="en"><p>Encoded libraries (Freedom extension, both modes, added 2026-12-21). MAKELIB reads a .bas file, puts its own $INCLUDE files inside it, and writes an encoded library (use the ending .fbl). Other programs use it with $INCLUDE exactly like a .bas file, so you can give SUBs and FUNCTIONs to others without showing the code in plain text. A damaged .fbl stops with an error. Note: the code is hidden, not protected by real encryption. Compile to EXE already puts every $INCLUDE (also .fbl) inside the exe. Idea from BazzBasic.</p></div><div class="el"><p>Κωδικοποιημένες βιβλιοθήκες (επέκταση του Freedom, και στους δύο τρόπους, από 21-12-2026). Το MAKELIB διαβάζει ένα αρχείο .bas, βάζει μέσα του τα δικά του $INCLUDE και γράφει κωδικοποιημένη βιβλιοθήκη (με κατάληξη .fbl). Άλλα προγράμματα τη χρησιμοποιούν με $INCLUDE ακριβώς όπως ένα .bas, οπότε μπορείς να δώσεις SUB και FUNCTION σε άλλους χωρίς να φαίνεται ο κώδικας σε απλό κείμενο. Ένα χαλασμένο .fbl σταματά με σφάλμα. Σημείωση: ο κώδικας κρύβεται, δεν προστατεύεται με πραγματική κρυπτογράφηση. Το Compile to EXE ήδη βάζει κάθε $INCLUDE (και .fbl) μέσα στο exe. Ιδέα από το BazzBasic.</p></div><pre>open &quot;mylib.bas&quot; for output as #1
+print #1, &quot;function twice(x)&quot;
+print #1, &quot;  twice = x * 2&quot;
+print #1, &quot;end function&quot;
+close #1
+MAKELIB &quot;mylib.bas&quot;, &quot;mylib.fbl&quot;
+open &quot;mylib.fbl&quot; for input as #1
+line input #1, a$
+close #1
+print &quot;first line of the library: &quot;; a$
+print &quot;Another program can now use:  &#x27;$INCLUDE:&#x27;mylib.fbl&#x27;&quot;</pre><pre class="out">first line of the library: FBLIB1
+Another program can now use:  &#x27;$INCLUDE:&#x27;mylib.fbl&#x27;</pre><h2 id="pipeopen_piperead_str_pipesend_pipeclose">PIPEOPEN / PIPEREAD$ / PIPESEND / PIPECLOSE</h2><p><span class="syn">PIPEOPEN name$ / m$ = PIPEREAD$(name$) / PIPESEND name$, text$ / PIPECLOSE name$ / e$ = PIPEERROR$()</span></p><div class="en"><p>Messages between programs over a named pipe (Freedom extension, both Liberty and QB mode, added 2026-12-21). PIPEOPEN makes this program the receiver of the pipe. Any other program sends a line with PIPESEND (or, outside Freedom, by writing a line to `\\.\pipe\name` on Windows or `/tmp/lblpipe_name` on Linux). PIPEREAD$ never waits: it gives the next whole line, or &quot;&quot; when nothing is waiting, so it can be called in a loop or a timer. One message = one line (line breaks inside text$ become spaces). PIPESEND does not stop the program when nobody listens; PIPEERROR$() then tells why. Names may use letters, digits, `_`, `-` and `.`. A number after PIPECLOSE closes a QB `_OPENPIPE` handle as before. Idea from BazzBasic.</p></div><div class="el"><p>Μηνύματα ανάμεσα σε προγράμματα μέσω named pipe (επέκταση του Freedom, σε Liberty και QB τρόπο, από 21-12-2026). Το PIPEOPEN κάνει αυτό το πρόγραμμα παραλήπτη του pipe. Οποιοδήποτε άλλο πρόγραμμα στέλνει μια γραμμή με το PIPESEND (ή, έξω από το Freedom, γράφοντας μια γραμμή στο `\\.\pipe\όνομα` στα Windows ή στο `/tmp/lblpipe_όνομα` στο Linux). Το PIPEREAD$ δεν περιμένει ποτέ: δίνει την επόμενη ολόκληρη γραμμή ή &quot;&quot; αν δεν υπάρχει τίποτα, οπότε μπαίνει σε βρόχο ή σε timer. Ένα μήνυμα = μία γραμμή (οι αλλαγές γραμμής μέσα στο text$ γίνονται κενά). Το PIPESEND δεν σταματά το πρόγραμμα όταν κανείς δεν ακούει· τότε το PIPEERROR$() λέει γιατί. Τα ονόματα έχουν γράμματα, ψηφία, `_`, `-` και `.`. Αριθμός μετά το PIPECLOSE κλείνει handle του QB `_OPENPIPE` όπως πριν. Ιδέα από το BazzBasic.</p></div><pre>PIPEOPEN &quot;demo&quot;
+PIPESEND &quot;demo&quot;, &quot;hello&quot;
+PIPESEND &quot;demo&quot;, &quot;second message&quot;
+print PIPEREAD$(&quot;demo&quot;)
+print PIPEREAD$(&quot;demo&quot;)
+print &quot;[&quot;; PIPEREAD$(&quot;demo&quot;); &quot;]&quot;
+PIPESEND &quot;nobody&quot;, &quot;x&quot;
+print PIPEERROR$()
+PIPECLOSE &quot;demo&quot;</pre><pre class="out">hello
+second message
+[]
+no program listens on pipe nobody</pre>
+<div class="foot">Freedom Basic help - build 698 - generated 2026-12-30</div></body></html>

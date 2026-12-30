@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Procedures — Freedom BASIC Help</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Procedures in Freedom BASIC: FUNCTION / END FUNCTION, FUNCTION without parentheses, GOSUB inside a FUNCTION (QB64), SUB / END SUB / CALL. Syntax, explanation and a runnable example for each, in English and Greek.">
+<link rel="canonical" href="https://freedombasic.github.io/help/procedures.html">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:1em auto;padding:0 1em;color:#222}
+h1{border-bottom:2px solid #08c}h2{margin-top:1.6em;border-bottom:1px solid #ccc}
+pre{background:#f4f4f4;padding:.6em;overflow:auto;border-left:3px solid #08c}
+pre.out{border-left-color:#2a2;background:#f0f8f0}.syn{font-family:Consolas,monospace;background:#eef;padding:.2em .4em}
+.el{display:none}body.lang-el .el{display:block}body.lang-el .en{display:none}
+nav a{margin-right:.8em}.foot{margin-top:3em;color:#777;font-size:.8em}.bar{float:right}
+.warn{color:#a50}</style><script>function L(l){document.body.className='lang-'+l;try{localStorage.setItem('fblang',l)}catch(e){}}document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fblang');if(s)L(s)}catch(e){}})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);background:var(--bg);
+ line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+ padding:.9rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+.sitebar .sp{margin-left:auto}
+h1{border-bottom:2px solid var(--acc);padding-bottom:.3rem;font-size:1.9rem;letter-spacing:-.02em}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.25rem;
+ scroll-margin-top:1rem}
+a{color:var(--acc)}
+pre{background:#f6f8fa;padding:.75rem .9rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+pre.out{border-left-color:#2a9d4a;background:#f2faf4}
+.syn{font-family:ui-monospace,Consolas,monospace;background:#eef3f8;padding:.15em .45em;
+ border-radius:3px;font-size:.9rem}
+.bar{float:right;font-size:.9rem}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+nav a{margin-right:.8rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}.sitebar .sp{margin-left:0;width:100%}}
+</style>
+<script>try{var s=localStorage.getItem('fblang');if(s)document.documentElement.setAttribute('data-l',s)}catch(e){}</script>
+</head><body class="lang-en">
+<div class="sitebar"><a class="brand" href="../">Freedom BASIC</a>
+<a href="../">Home</a><a href="./">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a>
+<span class="sp"></span><a href="#" onclick="L('en');return false">English</a>
+<a href="#" onclick="L('el');return false">Ελληνικά</a></div><h1>Procedures</h1><h2 id="function_end_function">FUNCTION / END FUNCTION</h2><p><span class="syn">FUNCTION name(param1, param2) ... name = value ... END FUNCTION</span></p><div class="en"><p>Defines a function that returns a value. Assign the result to the function&#x27;s own name before END FUNCTION. Call it inside an expression.</p></div><div class="el"><p>Ορίζει συνάρτηση που επιστρέφει τιμή. Αναθέστε το αποτέλεσμα στο όνομα της ίδιας της συνάρτησης πριν το END FUNCTION. Καλείται μέσα σε έκφραση.</p></div><pre>print square(6)
+end
+function square(n)
+    square = n * n
+end function</pre><pre class="out">36</pre><h2 id="function_without_parentheses_gosub_inside_a_function_qb64">FUNCTION without parentheses, GOSUB inside a FUNCTION (QB64)</h2><p><span class="syn">x = MyFunc#   &#x27; a FUNCTION with no parameters</span></p><div class="en"><p>A FUNCTION without parameters is called by its name alone, also while it is already running further up (recursive-descent parsers: E# calls T# calls F# calls E#), and also when it is passed as an argument (`Print Fmt$(f$, Next$)` calls Next$ every time). A GOSUB to a label inside the same FUNCTION works from inside SELECT CASE too, and its RETURN comes back to the next statement. Fixed 2026-12-11 (v1.00.05); found with QB-MINI by Dav.</p></div><div class="el"><p>Μια FUNCTION χωρίς παραμέτρους καλείται μόνο με το όνομά της, και όταν τρέχει ήδη πιο πάνω (αναλυτές αναδρομικής κατάβασης: η E# καλεί την T# που καλεί την F# που καλεί την E#), και όταν δίνεται ως όρισμα (το `Print Fmt$(f$, Next$)` καλεί την Next$ κάθε φορά). Ένα GOSUB σε label μέσα στην ίδια FUNCTION δουλεύει και μέσα από SELECT CASE, και το RETURN του γυρίζει στην επόμενη εντολή. Διορθώθηκε 11-12-2026 (v1.00.05)· βρέθηκε με το QB-MINI του Dav.</p></div><pre>Dim Shared t$, p As Integer
+t$ = &quot;2*(3+4)&quot;: p = 1
+Print &quot;2*(3+4) =&quot;; Expr#
+Print Kind$(1)
+Function Expr# ()
+    v = Term#
+    Do While Mid$(t$, p, 1) = &quot;+&quot;
+        p = p + 1: v = v + Term#
+    Loop
+    Expr# = v
+End Function
+Function Term# ()
+    v = Fac#
+    Do While Mid$(t$, p, 1) = &quot;*&quot;
+        p = p + 1: v = v * Fac#
+    Loop
+    Term# = v
+End Function
+Function Fac# ()
+    If Mid$(t$, p, 1) = &quot;(&quot; Then
+        p = p + 1: Fac# = Expr#: p = p + 1
+    Else
+        Fac# = Val(Mid$(t$, p, 1)): p = p + 1
+    End If
+End Function
+Function Kind$ (k)
+    Select Case k
+        Case 1
+            GoSub Named
+    End Select
+    Kind$ = &quot;kind &quot; + n$
+    Exit Function
+    Named:
+    n$ = &quot;one&quot;
+    Return
+End Function</pre><pre class="out">2*(3+4) =14
+kind one</pre><h2 id="sub_end_sub_call">SUB / END SUB / CALL</h2><p><span class="syn">SUB name param1, param2 ... END SUB   |   CALL name arg1, arg2</span></p><div class="en"><p>Defines a subroutine with its own local variables and calls it with CALL. Parameters are passed by value unless declared BYREF.</p></div><div class="el"><p>Ορίζει υπορουτίνα με δικές της τοπικές μεταβλητές και την καλεί με CALL. Οι παράμετροι περνούν κατά τιμή εκτός αν δηλωθούν BYREF.</p></div><pre>call greet &quot;Ann&quot;
+end
+sub greet who$
+    print &quot;Hello, &quot;; who$
+end sub</pre><pre class="out">Hello, Ann</pre>
+<div class="foot">Freedom Basic help - build 698 - generated 2026-12-30</div></body></html>

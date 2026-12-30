@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Language — Freedom BASIC Help</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Language in Freedom BASIC: $INCLUDE, DECLARE LIBRARY, ON ERROR GOTO _NEWHANDLER / _LASTHANDLER, TYPE with array fields (QB64). Syntax, explanation and a runnable example for each, in English and Greek.">
+<link rel="canonical" href="https://freedombasic.github.io/help/language.html">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:1em auto;padding:0 1em;color:#222}
+h1{border-bottom:2px solid #08c}h2{margin-top:1.6em;border-bottom:1px solid #ccc}
+pre{background:#f4f4f4;padding:.6em;overflow:auto;border-left:3px solid #08c}
+pre.out{border-left-color:#2a2;background:#f0f8f0}.syn{font-family:Consolas,monospace;background:#eef;padding:.2em .4em}
+.el{display:none}body.lang-el .el{display:block}body.lang-el .en{display:none}
+nav a{margin-right:.8em}.foot{margin-top:3em;color:#777;font-size:.8em}.bar{float:right}
+.warn{color:#a50}</style><script>function L(l){document.body.className='lang-'+l;try{localStorage.setItem('fblang',l)}catch(e){}}document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fblang');if(s)L(s)}catch(e){}})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);background:var(--bg);
+ line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+ padding:.9rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+.sitebar .sp{margin-left:auto}
+h1{border-bottom:2px solid var(--acc);padding-bottom:.3rem;font-size:1.9rem;letter-spacing:-.02em}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.25rem;
+ scroll-margin-top:1rem}
+a{color:var(--acc)}
+pre{background:#f6f8fa;padding:.75rem .9rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+pre.out{border-left-color:#2a9d4a;background:#f2faf4}
+.syn{font-family:ui-monospace,Consolas,monospace;background:#eef3f8;padding:.15em .45em;
+ border-radius:3px;font-size:.9rem}
+.bar{float:right;font-size:.9rem}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+nav a{margin-right:.8rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}.sitebar .sp{margin-left:0;width:100%}}
+</style>
+<script>try{var s=localStorage.getItem('fblang');if(s)document.documentElement.setAttribute('data-l',s)}catch(e){}</script>
+</head><body class="lang-en">
+<div class="sitebar"><a class="brand" href="../">Freedom BASIC</a>
+<a href="../">Home</a><a href="./">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a>
+<span class="sp"></span><a href="#" onclick="L('en');return false">English</a>
+<a href="#" onclick="L('el');return false">Ελληνικά</a></div><h1>Language</h1><h2 id="strinclude">$INCLUDE</h2><p><span class="syn">&#x27;$INCLUDE:&#x27;file.inc&#x27;</span></p><div class="en"><p>Inserts another source file. The file name may be a full path (`/dir/file.bas`, `C:\dir\file.bas`) or a name next to the program. In the Windows IDE the name is shown green when the file exists and red when it does not. Since 2026-11-11 (full path) and 2026-11-16 (IDE colors).</p></div><div class="el"><p>Εισάγει ένα άλλο αρχείο κώδικα. Το όνομα μπορεί να είναι πλήρης διαδρομή (`/dir/file.bas`, `C:\dir\file.bas`) ή όνομα δίπλα στο πρόγραμμα. Στο IDE των Windows το όνομα φαίνεται πράσινο όταν το αρχείο υπάρχει και κόκκινο όταν δεν υπάρχει. Από 11-11-2026 (πλήρης διαδρομή) και 16-11-2026 (χρώματα στο IDE).</p></div><pre>&#x27;$INCLUDE:&#x27;helpers.inc&#x27;
+print &quot;included&quot;</pre><p class="warn"><i>Not run in the automatic check: needs a second file</i></p><h2 id="declare_library">DECLARE LIBRARY</h2><p><span class="syn">DECLARE LIBRARY / FUNCTION name(...) / END DECLARE</span></p><div class="en"><p>QB64 way to call C / system functions. The C function `time` works without a library file: `Function time&amp; (ByVal null&amp;)` returns the Unix timestamp. For a Win32 call, `_OFFSET(udt)` of a whole TYPE variable can be passed (RECT, POINT ...). Since 2026-11-13 and 2026-11-17.</p></div><div class="el"><p>Ο τρόπος του QB64 να καλεί συναρτήσεις C / συστήματος. Η συνάρτηση C `time` δουλεύει χωρίς αρχείο βιβλιοθήκης: το `Function time&amp; (ByVal null&amp;)` επιστρέφει το Unix timestamp. Για κλήση Win32 μπορεί να δοθεί το `_OFFSET(udt)` ολόκληρης μεταβλητής TYPE (RECT, POINT ...). Από 13-11-2026 και 17-11-2026.</p></div><pre>declare library
+  function time&amp; (byval null&amp;)
+end declare
+print time&amp;(0) &gt; 1000000000</pre><p class="warn"><i>Not run in the automatic check: Windows / library dependent</i></p><h2 id="on_error_goto_newhandler_lasthandler">ON ERROR GOTO _NEWHANDLER / _LASTHANDLER</h2><p><span class="syn">ON ERROR GOTO _NEWHANDLER label / ON ERROR GOTO _LASTHANDLER</span></p><div class="en"><p>QB64-PE 3.14.1 handler history. `_NEWHANDLER` installs a new handler and remembers the old one; `_LASTHANDLER` brings the old one back. When a program uses them, a handler in the main program runs in the context of the SUB/FUNCTION where the error happened, so `RESUME NEXT` is meant to continue with the next statement there (not yet reliable in every case, e.g. when the error is raised inside a SUB after a failed OPEN: the program then continues after the CALL). Added 2026-11-18.</p></div><div class="el"><p>Ιστορικό handlers του QB64-PE 3.14.1. Το `_NEWHANDLER` εγκαθιστά νέο handler και θυμάται τον παλιό· το `_LASTHANDLER` φέρνει πίσω τον παλιό. Όταν το πρόγραμμα τα χρησιμοποιεί, ο handler του κυρίως προγράμματος τρέχει στο πλαίσιο της SUB/FUNCTION όπου έγινε το σφάλμα, άρα το `RESUME NEXT` προορίζεται να συνεχίζει με την επόμενη εντολή εκεί (δεν είναι ακόμη αξιόπιστο σε όλες τις περιπτώσεις, π.χ. όταν το σφάλμα γίνει μέσα σε SUB μετά από αποτυχημένο OPEN: τότε το πρόγραμμα συνεχίζει μετά το CALL). Προστέθηκε 18-11-2026.</p></div><pre>on error goto _newhandler h1
+call work
+print &quot;done&quot;
+end
+h1:
+print &quot;error &quot;; err
+resume next
+sub work
+  open &quot;nofile.zzz&quot; for input as #1
+  print &quot;after&quot;
+end sub</pre><pre class="out">error 53
+done</pre><h2 id="type_with_array_fields_qb64">TYPE with array fields (QB64)</h2><p><span class="syn">TYPE name / field(lo TO hi) AS type / END TYPE</span></p><div class="en"><p>QB64 dialect. A TYPE field can be an array: `Name(0 TO 15) AS INTEGER`, `Grid(1 TO 2, 1 TO 3) AS SINGLE`, or an array of another TYPE: `Enemy(1 TO 65) AS Coordinate`. Use `V.Name(i)`, `V(k).Name(i)`, `V.Enemy(k).xPos`. Whole records can be copied: `A = B`, `Player = Rec.Enemy(k)`. Switch LBL_FIX_QB64_UDT_ARRAYFIELD. Not yet supported: whole records with array fields as arguments of SWAP or CALL.</p></div><div class="el"><p>Διάλεκτος QB64. Ένα πεδίο του TYPE μπορεί να είναι πίνακας: `Name(0 TO 15) AS INTEGER`, `Grid(1 TO 2, 1 TO 3) AS SINGLE`, ή πίνακας άλλου TYPE: `Enemy(1 TO 65) AS Coordinate`. Χρήση `V.Name(i)`, `V(k).Name(i)`, `V.Enemy(k).xPos`. Αντιγράφονται ολόκληρες εγγραφές: `A = B`, `Player = Rec.Enemy(k)`. Διακόπτης LBL_FIX_QB64_UDT_ARRAYFIELD. Δεν υποστηρίζονται ακόμη ολόκληρες εγγραφές με πίνακες ως ορίσματα των SWAP ή CALL.</p></div><pre>type Rec
+  name as string * 8
+  v(1 to 3) as integer
+end type
+dim r as Rec
+dim all(1 to 2) as Rec
+r.v(2) = 7
+r.name = &quot;abc&quot;
+all(2).v(3) = 9
+print r.v(2); &quot; &quot;; all(2).v(3); &quot; &quot;; r.name</pre><pre class="out">7 9 abc</pre>
+<div class="foot">Freedom Basic help - build 698 - generated 2026-12-30</div></body></html>

@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Graphics — Freedom BASIC Help</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Graphics in Freedom BASIC: 3D triangles: _MAPTRIANGLE with z, _DEPTHBUFFER, _NEWWINDOW (real windows, QB64 mode), _WINDOWMOUSEX / _WINDOWMOUSEY / _WINDOWMOUSEBTN / _WINDOWKEY$ / _WINDOWFOCUS, _WINDOWUPDATE / _WINDOWCLOSE / _WINDOWALIVE / _WINDOWCLOSEREQ, _WINDOWWIDTH / _WINDOWHEIGHT, box / boxfilled, circle / circlefilled, color / backcolor, DRAWBMP with size / DRAWIMAGE / GETSPRITEXY (LB5) and more. Syntax, explanation and a runnable example for each, in English and Greek.">
+<link rel="canonical" href="https://freedombasic.github.io/help/graphics.html">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:1em auto;padding:0 1em;color:#222}
+h1{border-bottom:2px solid #08c}h2{margin-top:1.6em;border-bottom:1px solid #ccc}
+pre{background:#f4f4f4;padding:.6em;overflow:auto;border-left:3px solid #08c}
+pre.out{border-left-color:#2a2;background:#f0f8f0}.syn{font-family:Consolas,monospace;background:#eef;padding:.2em .4em}
+.el{display:none}body.lang-el .el{display:block}body.lang-el .en{display:none}
+nav a{margin-right:.8em}.foot{margin-top:3em;color:#777;font-size:.8em}.bar{float:right}
+.warn{color:#a50}</style><script>function L(l){document.body.className='lang-'+l;try{localStorage.setItem('fblang',l)}catch(e){}}document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fblang');if(s)L(s)}catch(e){}})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);background:var(--bg);
+ line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+ padding:.9rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+.sitebar .sp{margin-left:auto}
+h1{border-bottom:2px solid var(--acc);padding-bottom:.3rem;font-size:1.9rem;letter-spacing:-.02em}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.25rem;
+ scroll-margin-top:1rem}
+a{color:var(--acc)}
+pre{background:#f6f8fa;padding:.75rem .9rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+pre.out{border-left-color:#2a9d4a;background:#f2faf4}
+.syn{font-family:ui-monospace,Consolas,monospace;background:#eef3f8;padding:.15em .45em;
+ border-radius:3px;font-size:.9rem}
+.bar{float:right;font-size:.9rem}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+nav a{margin-right:.8rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}.sitebar .sp{margin-left:0;width:100%}}
+</style>
+<script>try{var s=localStorage.getItem('fblang');if(s)document.documentElement.setAttribute('data-l',s)}catch(e){}</script>
+</head><body class="lang-en">
+<div class="sitebar"><a class="brand" href="../">Freedom BASIC</a>
+<a href="../">Home</a><a href="./">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a>
+<span class="sp"></span><a href="#" onclick="L('en');return false">English</a>
+<a href="#" onclick="L('el');return false">Ελληνικά</a></div><h1>Graphics</h1><h2 id="3d_triangles_maptriangle_with_z_depthbuffer">3D triangles: _MAPTRIANGLE with z, _DEPTHBUFFER</h2><p><span class="syn">_MAPTRIANGLE (u1,v1)-(u2,v2)-(u3,v3), img TO (x1,y1,z1)-(x2,y2,z2)-(x3,y3,z3), , _SMOOTH  /  _DEPTHBUFFER ON|OFF|LOCK|_CLEAR</span></p><div class="en"><p>QB64 3D. With a z value in each destination point, _MAPTRIANGLE draws a 3D triangle into a separate 3D layer. The camera is at the origin looking down -z, so visible z is NEGATIVE (nearer than 0.1 is cut away); x goes right, y goes up, the centre of the screen is x=0, y=0. The picture is shown by _DISPLAY, below the normal screen (black parts of the screen are transparent). _DEPTHBUFFER ON: the nearer triangle wins, whatever the drawing order; OFF: painter order; LOCK: tests but does not write depth; _CLEAR: clears depth (do it once per frame). Added 2026-12-26 (Windows and Linux).</p></div><div class="el"><p>QB64 3D. Με τιμή z σε κάθε σημείο προορισμού, το _MAPTRIANGLE ζωγραφίζει 3D τρίγωνο σε ξεχωριστό 3D layer. Η κάμερα είναι στην αρχή των αξόνων και κοιτάζει προς -z, άρα το ορατό z είναι ΑΡΝΗΤΙΚΟ (πιο κοντά από 0.1 κόβεται). Το x πάει δεξιά, το y πάνω, και το κέντρο της οθόνης είναι x=0, y=0. Η εικόνα εμφανίζεται με το _DISPLAY, κάτω από την κανονική οθόνη (τα μαύρα σημεία της οθόνης είναι διάφανα). _DEPTHBUFFER ON: νικά το κοντινότερο τρίγωνο, όποια σειρά κι αν ζωγραφιστούν. OFF: με τη σειρά ζωγραφικής. LOCK: ελέγχει αλλά δεν γράφει βάθος. _CLEAR: καθαρίζει το βάθος (μία φορά ανά καρέ). Προστέθηκε 26-12-2026 (Windows και Linux).</p></div><pre>_DEPTHBUFFER ON
+_DEPTHBUFFER _CLEAR
+_MAPTRIANGLE (0, 0)-(7, 0)-(0, 7), tex TO (-10, 10, -50)-(10, 10, -50)-(-10, -10, -50), , _SMOOTH
+_DISPLAY</pre><p class="warn"><i>Not run in the automatic check: needs QB64 mode and a texture image</i></p><h2 id="newwindow_real_windows_qb64_mode">_NEWWINDOW (real windows, QB64 mode)</h2><p><span class="syn">h = _NEWWINDOW(title$, w, h [, x, y [, type$]])</span></p><div class="en"><p>Freedom only (not in real QB64). Opens a real operating-system window and returns its handle (0 = failed). The window shows an image: draw into an image with `_DEST img`, then call `_WINDOWUPDATE h, img`. Added 2026-12-07 (v1.99.49). If a program uses only these windows, the empty default window is not shown (Linux). `_WINDOWTITLE h, t$` changes the title. The optional `type$` (added 2026-12-10, v1.00.04) is one of the 13 window types: `window`, `window_nf`, `dialog`, `dialog_modal`, `dialog_nf`, `dialog_nf_modal`, `graphics`, `graphics_nf`, `graphics_fs`, `graphics_nsb`, `graphics_nf_nsb`, `text`, `text_fs`. `window`, `graphics`, `text` and `graphics_nsb` have a maximize button and can be resized (read the new size with `_WINDOWWIDTH`/`_WINDOWHEIGHT`); `_nf` = fixed size; `dialog...` = only the X button, fixed size; `_fs` = the whole screen without a frame. Without `type$` the window is fixed size as before; give x, y = -1 for the default position. Another name gives an error. The modal part of a type does not block other windows by itself, the program decides (the Designer&#x27;s controls.inc does it). A real QB64 does not know these commands, so use them only in programs meant for Freedom.</p></div><div class="el"><p>Μόνο στο Freedom (όχι στην πραγματική QB64). Ανοίγει πραγματικό παράθυρο του λειτουργικού και επιστρέφει το handle του (0 = απέτυχε). Το παράθυρο δείχνει μια εικόνα: ζωγραφίζεις σε εικόνα με `_DEST img` και μετά καλείς `_WINDOWUPDATE h, img`. Προστέθηκε 07-12-2026 (v1.99.49). Αν το πρόγραμμα χρησιμοποιεί μόνο αυτά τα παράθυρα, το κενό προεπιλεγμένο παράθυρο δεν εμφανίζεται (Linux). Το `_WINDOWTITLE h, t$` αλλάζει τον τίτλο. Το προαιρετικό `type$` (προστέθηκε 10-12-2026, v1.00.04) είναι ένας από τους 13 τύπους παραθύρου: `window`, `window_nf`, `dialog`, `dialog_modal`, `dialog_nf`, `dialog_nf_modal`, `graphics`, `graphics_nf`, `graphics_fs`, `graphics_nsb`, `graphics_nf_nsb`, `text`, `text_fs`. Τα `window`, `graphics`, `text` και `graphics_nsb` έχουν κουμπί μεγιστοποίησης και αλλάζουν μέγεθος (το νέο μέγεθος το διαβάζεις με `_WINDOWWIDTH`/`_WINDOWHEIGHT`)· `_nf` = σταθερό μέγεθος· `dialog...` = μόνο το κουμπί X, σταθερό μέγεθος· `_fs` = όλη η οθόνη χωρίς πλαίσιο. Χωρίς `type$` το παράθυρο έχει σταθερό μέγεθος όπως πριν· δώσε x, y = -1 για την προεπιλεγμένη θέση. Άλλο όνομα δίνει σφάλμα. Το modal του τύπου δεν μπλοκάρει από μόνο του τα άλλα παράθυρα, το αποφασίζει το πρόγραμμα (το κάνει το controls.inc του Designer). Η πραγματική QB64 δεν τις ξέρει, γι&#x27; αυτό χρησιμοποίησέ τες μόνο σε προγράμματα για το Freedom.</p></div><pre>$RESIZE:OFF
+h = _NewWindow(&quot;Hello&quot;, 320, 200)
+img = _NewImage(320, 200, 32)
+_Dest img
+Color _RGB32(0, 0, 0), _RGB32(255, 255, 255)
+Cls
+_PrintString (20, 20), &quot;Real window&quot;
+_WindowUpdate h, img
+Sleep 3
+_WindowClose h</pre><p class="warn"><i>Not run in the automatic check: opens real windows</i></p><h2 id="windowmousex_windowmousey_windowmousebtn_windowkey_str_windowfocus">_WINDOWMOUSEX / _WINDOWMOUSEY / _WINDOWMOUSEBTN / _WINDOWKEY$ / _WINDOWFOCUS</h2><p><span class="syn">_WINDOWMOUSEX(h)  _WINDOWMOUSEY(h)  _WINDOWMOUSEBTN(h, b)  _WINDOWKEY$(h)  _WINDOWFOCUS(h)</span></p><div class="en"><p>Freedom only. Mouse position inside window h (in image pixels) and the state of button b (1 left, 2 right); a quick click is remembered, so it is not lost between two checks. `_WINDOWKEY$(h)` returns the next typed character of that window (&quot;&quot; if none): Backspace = CHR$(8), Enter = CHR$(13), Tab = CHR$(9), Esc = CHR$(27); arrows, Home, End and Delete come as CHR$(0) + code (72 up, 80 down, 75 left, 77 right, 71 Home, 79 End, 83 Delete). `_WINDOWFOCUS(h)` is -1 when the window has the focus. Added 2026-12-07.</p></div><div class="el"><p>Μόνο στο Freedom. Θέση ποντικιού μέσα στο παράθυρο h (σε pixels της εικόνας) και κατάσταση του κουμπιού b (1 αριστερό, 2 δεξί)· ένα γρήγορο κλικ θυμάται, δεν χάνεται ανάμεσα σε δύο ελέγχους. Το `_WINDOWKEY$(h)` δίνει τον επόμενο χαρακτήρα που πληκτρολογήθηκε σε εκείνο το παράθυρο (&quot;&quot; αν δεν υπάρχει): Backspace = CHR$(8), Enter = CHR$(13), Tab = CHR$(9), Esc = CHR$(27)· τα βέλη, Home, End και Delete έρχονται ως CHR$(0) + κωδικός (72 πάνω, 80 κάτω, 75 αριστερά, 77 δεξιά, 71 Home, 79 End, 83 Delete). Το `_WINDOWFOCUS(h)` είναι -1 όταν το παράθυρο έχει το focus. Προστέθηκε 07-12-2026.</p></div><pre>h = _NewWindow(&quot;Click&quot;, 240, 120)
+img = _NewImage(240, 120, 32)
+Do
+  _WindowUpdate h, img
+  If _WindowMouseBtn(h, 1) Then Print &quot;click at&quot;; _WindowMouseX(h); _WindowMouseY(h)
+  k$ = _WindowKey$(h)
+  If k$ &lt;&gt; &quot;&quot; Then Print &quot;key &quot;; Asc(k$)
+  If _WindowCloseReq(h) Then Exit Do
+  _Limit 30
+Loop</pre><p class="warn"><i>Not run in the automatic check: opens real windows</i></p><h2 id="windowupdate_windowclose_windowalive_windowclosereq">_WINDOWUPDATE / _WINDOWCLOSE / _WINDOWALIVE / _WINDOWCLOSEREQ</h2><p><span class="syn">_WINDOWUPDATE h, img  |  _WINDOWCLOSE h  |  _WINDOWALIVE(h)  |  _WINDOWCLOSEREQ(h)</span></p><div class="en"><p>Freedom only. `_WINDOWUPDATE h, img` shows image `img` in window h. `_WINDOWCLOSE h` closes it. `_WINDOWALIVE(h)` is -1 while the window exists. `_WINDOWCLOSEREQ(h)` is -1 once when the user pressed the X button (then it clears), so the program decides whether to close. Added 2026-12-07.</p></div><div class="el"><p>Μόνο στο Freedom. Το `_WINDOWUPDATE h, img` δείχνει την εικόνα `img` στο παράθυρο h. Το `_WINDOWCLOSE h` το κλείνει. Το `_WINDOWALIVE(h)` είναι -1 όσο υπάρχει το παράθυρο. Το `_WINDOWCLOSEREQ(h)` γίνεται -1 μία φορά όταν ο χρήστης πατήσει το X (μετά μηδενίζεται), ώστε το πρόγραμμα να αποφασίσει αν θα κλείσει. Προστέθηκε 07-12-2026.</p></div><pre>h = _NewWindow(&quot;Close me&quot;, 240, 120)
+img = _NewImage(240, 120, 32)
+Do
+  _WindowUpdate h, img
+  If _WindowCloseReq(h) Then Exit Do
+  _Limit 30
+Loop
+_WindowClose h</pre><p class="warn"><i>Not run in the automatic check: opens real windows</i></p><h2 id="windowwidth_windowheight">_WINDOWWIDTH / _WINDOWHEIGHT</h2><p><span class="syn">w = _WINDOWWIDTH(h)  |  h2 = _WINDOWHEIGHT(h)</span></p><div class="en"><p>Freedom only. The current inner size (client area) of real window h in pixels; 0 if h is not a window. It changes when the user resizes or maximizes a window opened with a resizable type (`_NEWWINDOW(..., &quot;window&quot;)`). Make a new image of that size so the picture is not stretched. Added 2026-12-10 (v1.00.04).</p></div><div class="el"><p>Μόνο στο Freedom. Το τρέχον εσωτερικό μέγεθος (περιοχή πελάτη) του πραγματικού παραθύρου h σε pixels· 0 αν το h δεν είναι παράθυρο. Αλλάζει όταν ο χρήστης αλλάζει μέγεθος ή μεγιστοποιεί ένα παράθυρο που άνοιξε με τύπο που αλλάζει μέγεθος (`_NEWWINDOW(..., &quot;window&quot;)`). Φτιάξε νέα εικόνα σε αυτό το μέγεθος ώστε η εικόνα να μην τεντώνεται. Προστέθηκε 10-12-2026 (v1.00.04).</p></div><pre>h = _NewWindow(&quot;Resize me&quot;, 320, 200, -1, -1, &quot;window&quot;)
+img = _NewImage(320, 200, 32)
+Do
+  If _WindowWidth(h) &lt;&gt; _Width(img) Or _WindowHeight(h) &lt;&gt; _Height(img) Then
+    _FreeImage img
+    img = _NewImage(_WindowWidth(h), _WindowHeight(h), 32)
+  End If
+  _Dest img
+  Cls , _RGB32(255, 255, 255)
+  Color _RGB32(0, 0, 0)
+  _PrintString (10, 10), Str$(_WindowWidth(h)) + &quot; x&quot; + Str$(_WindowHeight(h))
+  _WindowUpdate h, img
+  If _WindowCloseReq(h) Then Exit Do
+  _Limit 30
+Loop
+_WindowClose h</pre><p class="warn"><i>Not run in the automatic check: opens real windows</i></p><h2 id="box_boxfilled">box / boxfilled</h2><p><span class="syn">PRINT #g, &quot;box x y&quot; / &quot;boxfilled x y&quot;</span></p><div class="en"><p>Draws a rectangle from the current position to x y. box draws only the outline in the pen colour. boxfilled also fills it with the backcolor.</p></div><div class="el"><p>Σχεδιάζει ορθογώνιο από την τρέχουσα θέση ως το x y. Το box σχεδιάζει μόνο το περίγραμμα με το χρώμα του στυλό. Το boxfilled το γεμίζει επιπλέον με το backcolor.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;color red&quot;
+print #g, &quot;backcolor yellow&quot;
+print #g, &quot;place 10 10&quot;
+print #g, &quot;boxfilled 80 60&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="circle_circlefilled">circle / circlefilled</h2><p><span class="syn">PRINT #g, &quot;circle r&quot; / &quot;circlefilled r&quot;</span></p><div class="en"><p>Draws a circle of radius r centred on the current position. circlefilled fills it with the backcolor.</p></div><div class="el"><p>Σχεδιάζει κύκλο ακτίνας r με κέντρο την τρέχουσα θέση. Το circlefilled τον γεμίζει με το backcolor.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;color blue&quot;
+print #g, &quot;backcolor cyan&quot;
+print #g, &quot;place 60 60&quot;
+print #g, &quot;circlefilled 25&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="color_backcolor">color / backcolor</h2><p><span class="syn">PRINT #g, &quot;color name|r g b&quot; / &quot;backcolor name|r g b&quot;</span></p><div class="en"><p>color sets the pen colour (lines and outlines), backcolor sets the fill colour used by the filled shapes. A colour is a name (red, green, blue, yellow, cyan, pink, brown, black, white, darkred, lightgray, palegray...) or three numbers 0-255.</p></div><div class="el"><p>Το color ορίζει το χρώμα του στυλό (γραμμές και περιγράμματα), το backcolor το χρώμα γεμίσματος των γεμάτων σχημάτων. Το χρώμα είναι όνομα (red, green, blue, yellow, cyan, pink, brown, black, white, darkred, lightgray, palegray...) ή τρεις αριθμοί 0-255.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;color red&quot;
+print #g, &quot;backcolor 0 255 0&quot;
+print #g, &quot;place 10 10&quot;
+print #g, &quot;boxfilled 60 60&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="drawbmp_with_size_drawimage_getspritexy_lb5">DRAWBMP with size / DRAWIMAGE / GETSPRITEXY (LB5)</h2><p><span class="syn">#g &quot;drawbmp name x y [w h]&quot; / #g drawimage(&quot;name&quot;, x, y) / #g getspritexy(&quot;name&quot;, xVar, yVar)</span></p><div class="en"><p>`drawbmp name x y w h` stretches the bitmap to the given size (Freedom extension). LB5 forms: `drawimage(&quot;name&quot;, x, y)` = drawbmp, `loadimage &quot;name&quot;, file$` = loadbmp, `getspritexy(&quot;name&quot;, xVar, yVar)` fills the two variables with the sprite position (the LB4 form `spritexy? name xVar yVar` still works). In a GRAPHICBOX `getbmp name x y w h` copies the pixels (Linux fix 2026-11-11). Characters chr$(128..255) show correctly in a graphicbox (2026-11-15).</p></div><div class="el"><p>Το `drawbmp name x y w h` τεντώνει το bitmap στο δοσμένο μέγεθος (επέκταση του Freedom). Μορφές LB5: `drawimage(&quot;name&quot;, x, y)` = drawbmp, `loadimage &quot;name&quot;, file$` = loadbmp, `getspritexy(&quot;name&quot;, xVar, yVar)` γεμίζει τις δύο μεταβλητές με τη θέση του sprite (η μορφή LB4 `spritexy? name xVar yVar` δουλεύει όπως πριν). Σε GRAPHICBOX το `getbmp name x y w h` αντιγράφει τα pixels (διόρθωση Linux 11-11-2026). Οι χαρακτήρες chr$(128..255) φαίνονται σωστά σε graphicbox (15-11-2026).</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;down; fill white&quot;
+print #g, &quot;getbmp b 0 0 40 40&quot;
+print #g, &quot;drawbmp b 60 60 80 80&quot;
+print #g, &quot;flush&quot;
+wait</pre><p class="warn"><i>Not run in the automatic check: needs a window</i></p><h2 id="drawline">DRAWLINE</h2><p><span class="syn">DRAWLINE x1, y1, x2, y2</span></p><div class="en"><p>Freedom Basic extension (not in Liberty BASIC). Draws a line in the QB-style graphics window. It is drawn in white (palette colour 15) until you give a colour with COLOR n (0-15); from then on it uses that colour. On the default white window the white line cannot be seen, so use SCREEN 12 (black background) or COLOR 0 first.</p></div><div class="el"><p>Επέκταση του Freedom Basic (δεν υπάρχει στον Liberty BASIC). Ζωγραφίζει γραμμή στο γραφικό παράθυρο τύπου QB. Είναι λευκή (χρώμα 15 της παλέτας) μέχρι να ορίσεις χρώμα με COLOR n (0-15)· από τότε χρησιμοποιεί αυτό. Στο προεπιλεγμένο λευκό παράθυρο η λευκή γραμμή δεν φαίνεται, οπότε βάλε πρώτα SCREEN 12 (μαύρο φόντο) ή COLOR 0.</p></div><pre>screen 12
+drawline 10,40,200,40
+input &quot;Enter&quot;;a$</pre><p class="warn"><i>Not run in the automatic check: opens a graphics window and waits for input</i></p><h2 id="drawoval">DRAWOVAL</h2><p><span class="syn">DRAWOVAL x, y, w, h</span></p><div class="en"><p>Freedom Basic extension (not in Liberty BASIC). Despite the name it draws a CIRCLE: centre (x+w/2, y+h/2), diameter w; the height h is not used. Colour: white until you set COLOR n (0-15), then that colour. Use SCREEN 12 for a black background or COLOR 0 on the white window.</p></div><div class="el"><p>Επέκταση του Freedom Basic (δεν υπάρχει στον Liberty BASIC). Παρά το όνομα ζωγραφίζει ΚΥΚΛΟ: κέντρο (x+w/2, y+h/2), διάμετρος w· το ύψος h δεν επηρεάζει το σχήμα. Χρώμα: λευκό μέχρι να ορίσεις COLOR n (0-15), μετά αυτό το χρώμα. Βάλε SCREEN 12 για μαύρο φόντο ή COLOR 0 στο λευκό παράθυρο.</p></div><pre>screen 12
+drawoval 20,30,100,60
+input &quot;Enter&quot;;a$</pre><p class="warn"><i>Not run in the automatic check: opens a graphics window and waits for input</i></p><h2 id="ellipse_ellipsefilled">ellipse / ellipsefilled</h2><p><span class="syn">PRINT #g, &quot;ellipse width height&quot; / &quot;ellipsefilled width height&quot;</span></p><div class="en"><p>Draws an ellipse of the given width and height at the current position. ellipsefilled fills it.</p></div><div class="el"><p>Σχεδιάζει έλλειψη με το δοσμένο πλάτος και ύψος στην τρέχουσα θέση. Το ellipsefilled την γεμίζει.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;color darkred&quot;
+print #g, &quot;place 40 40&quot;
+print #g, &quot;ellipse 50 20&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="fill">fill</h2><p><span class="syn">PRINT #g, &quot;fill colour&quot;</span></p><div class="en"><p>Fills the whole window with a colour.</p></div><div class="el"><p>Γεμίζει όλο το παράθυρο με ένα χρώμα.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill blue&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="flush_redraw_cls_discard">flush / redraw / cls / discard</h2><p><span class="syn">PRINT #g, &quot;flush&quot; / &quot;redraw&quot; / &quot;cls&quot; / &quot;discard&quot;</span></p><div class="en"><p>flush makes the drawing permanent in the window. cls clears the window. discard throws away the drawing segments created so far.</p></div><div class="el"><p>Το flush κάνει το σχέδιο μόνιμο στο παράθυρο. Το cls καθαρίζει το παράθυρο. Το discard πετάει τα τμήματα σχεδίου που έχουν δημιουργηθεί.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill red&quot;
+print #g, &quot;flush&quot;
+print #g, &quot;cls&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="getbmp_drawbmp">getbmp / drawbmp</h2><p><span class="syn">PRINT #g, &quot;getbmp name x y w h&quot; / &quot;drawbmp name x y&quot;</span></p><div class="en"><p>getbmp copies an area of the window into an image called name. drawbmp draws a stored image at x y.</p></div><div class="el"><p>Το getbmp αντιγράφει μια περιοχή του παραθύρου σε εικόνα με το όνομα name. Το drawbmp σχεδιάζει μια αποθηκευμένη εικόνα στο x y.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill red&quot;
+print #g, &quot;getbmp a 0 0 20 20&quot;
+print #g, &quot;drawbmp a 50 50&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="lb5_window_messages_text_enable_x_y_getimage_liberty_mode">LB5 window messages: text, enable, x(), y(), getimage (Liberty mode)</h2><p><span class="syn">#w text(&quot;title&quot;) / #w enable(1) / x = #g x() / #g getimage(&quot;name&quot;, x1, y1, x2, y2)</span></p><div class="en"><p>LB5 messages that were missing (2026-12-27). `#w text(&quot;New title&quot;)` changes the title of a window or graphics window. `#w enable(0)` / `enable(1)` disables / enables a window, a graphics window and a combobox. `x = #g x()` and `y = #g y()` return the pen position of a graphics window or graphicbox (same as `posxy`). `#g getimage(&quot;name&quot;, x1, y1, x2, y2)` works like `getbmp`. `#g pixelshape(&quot;round&quot;)` is accepted by a graphicbox (it always draws its own dot shape). In a Linux graphicbox `centersprite(&quot;s&quot;)` and `spriteround(&quot;s&quot;)` without a second argument mean ON, and `posxy` now gives the real pen position.</p></div><div class="el"><p>Μηνύματα του LB5 που έλειπαν (27-12-2026). Το `#w text(&quot;Νέος τίτλος&quot;)` αλλάζει τον τίτλο ενός window ή graphics window. Το `#w enable(0)` / `enable(1)` απενεργοποιεί / ενεργοποιεί window, graphics window και combobox. Τα `x = #g x()` και `y = #g y()` επιστρέφουν τη θέση της πένας ενός graphics window ή graphicbox (όπως το `posxy`). Το `#g getimage(&quot;name&quot;, x1, y1, x2, y2)` δουλεύει όπως το `getbmp`. Το `#g pixelshape(&quot;round&quot;)` γίνεται δεκτό από graphicbox (το graphicbox σχεδιάζει πάντα το δικό του σχήμα κουκκίδας). Σε graphicbox στο Linux τα `centersprite(&quot;s&quot;)` και `spriteround(&quot;s&quot;)` χωρίς δεύτερο όρισμα σημαίνουν ON, και το `posxy` δίνει πλέον την πραγματική θέση της πένας.</p></div><pre>open &quot;g&quot; for graphics as #g
+#g place(50, 60)
+print #g x(); &quot; &quot;; #g y()
+#g text(&quot;Test&quot;)</pre><p class="warn"><i>Not run in the automatic check: needs a window to try it</i></p><h2 id="loadbmp_with_png_jpg_and_gif">LOADBMP with PNG, JPG and GIF</h2><p><span class="syn">LOADBMP &quot;name&quot;, &quot;file.png&quot;   (also .jpg, .gif)</span></p><div class="en"><p>Freedom Basic extension (the original language reads only BMP). LOADBMP now also loads PNG, JPG and GIF pictures; afterwards use drawbmp / bmpsave as with any bitmap. Transparent parts of a PNG or GIF become white, an animated GIF gives its first picture. A BMP file is loaded as before. Added 2026-12-24 (Windows and Linux).</p></div><div class="el"><p>Επέκταση του Freedom Basic (η αρχική γλώσσα διαβάζει μόνο BMP). Το LOADBMP φορτώνει πλέον και εικόνες PNG, JPG και GIF· μετά χρησιμοποίησε drawbmp / bmpsave όπως με κάθε bitmap. Τα διαφανή μέρη ενός PNG ή GIF γίνονται λευκά, ένα κινούμενο GIF δίνει την πρώτη εικόνα. Ένα αρχείο BMP φορτώνεται όπως πριν. Προστέθηκε 24-12-2026 (Windows και Linux).</p></div><pre>loadbmp &quot;pic&quot;, &quot;photo.jpg&quot;</pre><p class="warn"><i>Not run in the automatic check: needs a picture file</i></p><h2 id="open_for_graphics">OPEN ... FOR GRAPHICS</h2><p><span class="syn">OPEN &quot;title&quot; FOR GRAPHICS AS #g</span></p><div class="en"><p>Opens a graphics window. Drawing commands are then sent to it with PRINT #g, &quot;command&quot;. Close it with CLOSE #g.</p></div><div class="el"><p>Ανοίγει παράθυρο γραφικών. Οι εντολές σχεδίασης στέλνονται με PRINT #g, &quot;εντολή&quot;. Κλείνει με CLOSE #g.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;down&quot;
+print #g, &quot;fill white&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="place_goto_line">place / goto / line</h2><p><span class="syn">PRINT #g, &quot;place x y&quot; / &quot;goto x y&quot; / &quot;line x y&quot;</span></p><div class="en"><p>place moves the pen without drawing. goto draws a line from the current position to x y when the pen is down. line x y draws from the current position to x y. The pen must be down (command down).</p></div><div class="el"><p>Το place μετακινεί το στυλό χωρίς σχέδιο. Το goto σχεδιάζει γραμμή από την τρέχουσα θέση στο x y όταν το στυλό είναι κάτω. Το line x y σχεδιάζει από την τρέχουσα θέση στο x y. Το στυλό πρέπει να είναι κάτω (εντολή down).</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;down&quot;
+print #g, &quot;color black&quot;
+print #g, &quot;place 10 10&quot;
+print #g, &quot;goto 90 10&quot;
+print #g, &quot;line 90 90&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="posxy_q">posxy?</h2><p><span class="syn">PRINT #g, &quot;posxy? x y&quot;</span></p><div class="en"><p>Reads the current pen position into the variables x and y.</p></div><div class="el"><p>Διαβάζει την τρέχουσα θέση του στυλό στις μεταβλητές x και y.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;place 12 34&quot;
+print #g, &quot;posxy? x y&quot;
+print x; &quot; &quot;; y</pre><p class="warn"><i>Not run in the automatic check: the Linux build used for checking returns 0 0 here; run it in the Windows build</i></p><h2 id="savefile_graphics">SAVEFILE (graphics)</h2><p><span class="syn">PRINT #g, &quot;savefile name.bmp&quot; / #g savefile(&quot;name.bmp&quot;)</span></p><div class="en"><p>LB5 command. Saves the whole drawing surface of a graphics window or graphicbox to a file. The file is always written as a BMP. Added 2026-11-18.</p></div><div class="el"><p>Εντολή του LB5. Αποθηκεύει ολόκληρη την επιφάνεια σχεδίασης ενός graphics window ή graphicbox σε αρχείο. Το αρχείο γράφεται πάντα ως BMP. Προστέθηκε 18-11-2026.</p></div><pre>open &quot;g&quot; for graphics as #g
+print #g, &quot;down; fill yellow; color red; circlefilled 30&quot;
+print #g, &quot;flush&quot;
+print #g, &quot;savefile helpshot.bmp&quot;
+print &quot;saved&quot;
+close #g</pre><pre class="out">saved</pre><h2 id="set">set</h2><p><span class="syn">PRINT #g, &quot;set x y&quot;</span></p><div class="en"><p>Sets one pixel at x y to the pen colour.</p></div><div class="el"><p>Βάζει ένα pixel στο x y με το χρώμα του στυλό.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;color black&quot;
+print #g, &quot;set 5 5&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="setpixel">SETPIXEL</h2><p><span class="syn">SETPIXEL x, y, red, green, blue</span></p><div class="en"><p>Freedom Basic extension (not in Liberty BASIC). Sets one pixel to the colour red, green, blue (each 0-255). Works on Windows from b655; earlier builds always drew white.</p></div><div class="el"><p>Επέκταση του Freedom Basic (δεν υπάρχει στον Liberty BASIC). Βάζει ένα pixel με χρώμα red, green, blue (το καθένα 0-255). Δουλεύει στα Windows από το b655· οι παλιότερες εκδόσεις το έβαζαν πάντα λευκό.</p></div><pre>screen 12
+setpixel 100,50,255,0,0
+input &quot;Enter&quot;;a$</pre><p class="warn"><i>Not run in the automatic check: opens a graphics window and waits for input</i></p><h2 id="size">size</h2><p><span class="syn">PRINT #g, &quot;size n&quot;</span></p><div class="en"><p>Sets the pen thickness in pixels.</p></div><div class="el"><p>Ορίζει το πάχος του στυλό σε pixels.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;size 4&quot;
+print #g, &quot;place 10 10&quot;
+print #g, &quot;goto 90 10&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="text_in_graphics">Text in graphics</h2><p><span class="syn">PRINT #g, &quot;\text&quot; / &quot;|text&quot; / &quot;font name size&quot;</span></p><div class="en"><p>A string that starts with a backslash is drawn as text at the current position. font sets the typeface and size first. In &quot;\text&quot;, every further backslash, CR (chr$(13)) or LF (chr$(10)) starts a new line under the first one; CR + LF together give two line breaks (2026-12-12). In &quot;|text&quot; only CR and LF start a new line; a backslash or &quot;|&quot; inside it is printed as it is. Everything after &quot;\&quot; or &quot;|&quot; is text, &quot;;&quot; included.</p></div><div class="el"><p>Ένα κείμενο που ξεκινά με backslash σχεδιάζεται ως κείμενο στην τρέχουσα θέση. Το font ορίζει πρώτα γραμματοσειρά και μέγεθος. Στο &quot;\κείμενο&quot;, κάθε επόμενο backslash, CR (chr$(13)) ή LF (chr$(10)) ξεκινά νέα γραμμή κάτω από την πρώτη· CR + LF μαζί δίνουν δύο αλλαγές γραμμής (12-12-2026). Στο &quot;|κείμενο&quot; αλλάζουν γραμμή μόνο το CR και το LF· ένα backslash ή &quot;|&quot; μέσα του τυπώνεται όπως είναι. Ό,τι ακολουθεί το &quot;\&quot; ή το &quot;|&quot; είναι κείμενο, μαζί και το &quot;;&quot;.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;font arial 14&quot;
+print #g, &quot;place 10 30&quot;
+print #g, &quot;\Hello\World&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="trapclose">trapclose</h2><p><span class="syn">PRINT #g, &quot;trapclose [label]&quot;</span></p><div class="en"><p>Runs the code at [label] when the user closes the window, instead of closing it at once.</p></div><div class="el"><p>Εκτελεί τον κώδικα στο [label] όταν ο χρήστης κλείσει το παράθυρο, αντί να κλείσει αμέσως.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;trapclose [bye]&quot;
+goto [skip]
+[bye]
+close #g
+end
+[skip]
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="when">when</h2><p><span class="syn">PRINT #g, &quot;when event [label]&quot;</span></p><div class="en"><p>Calls a branch label when an event happens: leftButtonDown, leftButtonUp, leftButtonMove (moving with the left button held), rightButtonDown, rightButtonUp, rightButtonMove (moving with the right button held), mouseMove (moving with no button held), characterInput. MouseX and MouseY hold the position. Use WAIT to keep the program alive. (2026-12-12: rightButtonMove is new; on Linux rightButtonDown, rightButtonMove and mouseMove now work too.)</p></div><div class="el"><p>Καλεί μια ετικέτα όταν συμβεί ένα γεγονός: leftButtonDown, leftButtonUp, leftButtonMove (κίνηση με πατημένο το αριστερό κουμπί), rightButtonDown, rightButtonUp, rightButtonMove (κίνηση με πατημένο το δεξί κουμπί), mouseMove (κίνηση χωρίς πατημένο κουμπί), characterInput. Τα MouseX και MouseY δίνουν τη θέση. Χρησιμοποίησε WAIT για να μείνει ζωντανό το πρόγραμμα. (12-12-2026: το rightButtonMove είναι νέο· στο Linux δουλεύουν πλέον και τα rightButtonDown, rightButtonMove και mouseMove.)</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;when leftButtonDown [click]&quot;
+print #g, &quot;when rightButtonMove [erase]&quot;
+goto [skip]
+[erase]
+wait
+[click]
+wait
+[skip]
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre>
+<div class="foot">Freedom Basic help - build 698 - generated 2026-12-30</div></body></html>

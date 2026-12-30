@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Basics — Freedom BASIC Help</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basics in Freedom BASIC: COMMON / COMMON SHARED, CSRLIN, ELSEIF cond THEN statement (one line), IF ... THEN line number, LET, LOCATE (QuickBASIC forms), RESTORE. Syntax, explanation and a runnable example for each, in English and Greek.">
+<link rel="canonical" href="https://freedombasic.github.io/help/basics.html">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:1em auto;padding:0 1em;color:#222}
+h1{border-bottom:2px solid #08c}h2{margin-top:1.6em;border-bottom:1px solid #ccc}
+pre{background:#f4f4f4;padding:.6em;overflow:auto;border-left:3px solid #08c}
+pre.out{border-left-color:#2a2;background:#f0f8f0}.syn{font-family:Consolas,monospace;background:#eef;padding:.2em .4em}
+.el{display:none}body.lang-el .el{display:block}body.lang-el .en{display:none}
+nav a{margin-right:.8em}.foot{margin-top:3em;color:#777;font-size:.8em}.bar{float:right}
+.warn{color:#a50}</style><script>function L(l){document.body.className='lang-'+l;try{localStorage.setItem('fblang',l)}catch(e){}}document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fblang');if(s)L(s)}catch(e){}})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);background:var(--bg);
+ line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+ padding:.9rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+.sitebar .sp{margin-left:auto}
+h1{border-bottom:2px solid var(--acc);padding-bottom:.3rem;font-size:1.9rem;letter-spacing:-.02em}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.25rem;
+ scroll-margin-top:1rem}
+a{color:var(--acc)}
+pre{background:#f6f8fa;padding:.75rem .9rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+pre.out{border-left-color:#2a9d4a;background:#f2faf4}
+.syn{font-family:ui-monospace,Consolas,monospace;background:#eef3f8;padding:.15em .45em;
+ border-radius:3px;font-size:.9rem}
+.bar{float:right;font-size:.9rem}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+nav a{margin-right:.8rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}.sitebar .sp{margin-left:0;width:100%}}
+</style>
+<script>try{var s=localStorage.getItem('fblang');if(s)document.documentElement.setAttribute('data-l',s)}catch(e){}</script>
+</head><body class="lang-en">
+<div class="sitebar"><a class="brand" href="../">Freedom BASIC</a>
+<a href="../">Home</a><a href="./">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a>
+<span class="sp"></span><a href="#" onclick="L('en');return false">English</a>
+<a href="#" onclick="L('el');return false">Ελληνικά</a></div><h1>Basics</h1><h2 id="common_common_shared">COMMON / COMMON SHARED</h2><p><span class="syn">COMMON [SHARED] a, b$, arr() / COMMON [SHARED] /name/ variables</span></p><div class="en"><p>QuickBASIC / QB64 declaration. With SHARED the variables are visible in every SUB and FUNCTION, like DIM SHARED (arrays are written `arr()`, `AS type` is accepted). The block name between slashes (`/Dir/`) is accepted and ignored. Works since 2026-11-13 (COMMON SHARED) and 2026-11-16 (block names).</p></div><div class="el"><p>Δήλωση του QuickBASIC / QB64. Με το SHARED οι μεταβλητές φαίνονται σε κάθε SUB και FUNCTION, όπως με το DIM SHARED (οι πίνακες γράφονται `arr()`, δέχεται και `AS type`). Το όνομα block ανάμεσα σε slashes (`/Dir/`) γίνεται δεκτό και αγνοείται. Δουλεύει από 13-11-2026 (COMMON SHARED) και 16-11-2026 (ονόματα block).</p></div><pre>common shared a, b$
+a = 3: b$ = &quot;x&quot;
+call show
+end
+sub show
+  print a; &quot; &quot;; b$
+end sub</pre><pre class="out">3 x</pre><h2 id="csrlin">CSRLIN</h2><p><span class="syn">r = CSRLIN</span></p><div class="en"><p>Freedom extension (QB style): the row of the text cursor in the main window. Allowed under OPTION _EXPLICIT. If the program assigns its own variable named csrlin, that variable is used instead.</p></div><div class="el"><p>Επέκταση του Freedom (στυλ QB): η γραμμή του δρομέα κειμένου στο κύριο παράθυρο. Επιτρέπεται και με OPTION _EXPLICIT. Αν το πρόγραμμα δώσει τιμή σε δική του μεταβλητή csrlin, χρησιμοποιείται εκείνη.</p></div><pre>locate 3, 1
+print &quot;row &quot;; csrlin</pre><p class="warn"><i>Not run in the automatic check: depends on the window</i></p><h2 id="elseif_cond_then_statement_one_line">ELSEIF cond THEN statement (one line)</h2><p><span class="syn">ELSEIF condition THEN statement</span></p><div class="en"><p>Inside a block IF, an ELSEIF with its statement on the same line no longer loses the following ELSEIF / ELSE / END IF (QB64, 2026-11-18).</p></div><div class="el"><p>Μέσα σε block IF, ένα ELSEIF με την εντολή στην ίδια γραμμή δεν χάνει πια τα επόμενα ELSEIF / ELSE / END IF (QB64, 18-11-2026).</p></div><pre>n = 2
+if n = 1 then
+  print &quot;one&quot;
+elseif n = 2 then print &quot;two&quot;
+elseif n = 3 then print &quot;three&quot;
+else
+  print &quot;other&quot;
+end if</pre><pre class="out">two</pre><h2 id="if_then_line_number">IF ... THEN line number</h2><p><span class="syn">IF condition THEN 265</span></p><div class="en"><p>A number after THEN (or ELSE) jumps to that line number, as in classic BASIC. Fixed 2026-11-16: before, `IF c$=&quot;Y&quot; THEN 265` did nothing and the program continued with the next line.</p></div><div class="el"><p>Ένας αριθμός μετά το THEN (ή ELSE) κάνει άλμα στη γραμμή με αυτόν τον αριθμό, όπως στη κλασική BASIC. Διορθώθηκε 16-11-2026: πριν το `IF c$=&quot;Y&quot; THEN 265` δεν έκανε τίποτα και το πρόγραμμα συνέχιζε στην επόμενη γραμμή.</p></div><pre>c$ = &quot;Y&quot;
+if c$ = &quot;Y&quot; then 30
+print &quot;not here&quot;
+30 print &quot;jumped to 30&quot;</pre><pre class="out">jumped to 30</pre><h2 id="let">LET</h2><p><span class="syn">LET variable = expression</span></p><div class="en"><p>Optional keyword in front of an assignment, as in Liberty BASIC and QuickBASIC. `let x = 5`, `let a$ = upper$(a$)` and `let c(2) = 7` do the same as without LET. Fixed in the build of 2026-11-16 (before, LET gave &quot;Undefined subroutine or function: let&quot;).</p></div><div class="el"><p>Προαιρετική λέξη πριν από μια ανάθεση, όπως στο Liberty BASIC και στο QuickBASIC. Τα `let x = 5`, `let a$ = upper$(a$)` και `let c(2) = 7` κάνουν ό,τι και χωρίς LET. Διορθώθηκε στο build της 16-11-2026 (πριν το LET έδινε «Undefined subroutine or function: let»).</p></div><pre>dim c(5)
+let x = 5
+let a$ = &quot;abc&quot;
+let c(2) = 7
+print x; &quot; &quot;; a$; &quot; &quot;; c(2)</pre><pre class="out">5 abc 7</pre><h2 id="locate_quickbasic_forms">LOCATE (QuickBASIC forms)</h2><p><span class="syn">LOCATE row, col, cursor, start, stop</span></p><div class="en"><p>All arguments are optional: `LOCATE 5`, `LOCATE , 4`, `LOCATE row, col, cursor, start, stop`. The cursor, start and stop arguments are accepted and ignored. Since 2026-11-16.</p></div><div class="el"><p>Όλα τα ορίσματα είναι προαιρετικά: `LOCATE 5`, `LOCATE , 4`, `LOCATE row, col, cursor, start, stop`. Τα cursor, start και stop γίνονται δεκτά και αγνοούνται. Από 16-11-2026.</p></div><pre>locate 5
+print &quot;row 5&quot;
+locate , 10
+print &quot;column 10&quot;</pre><p class="warn"><i>Not run in the automatic check: depends on the window</i></p><h2 id="restore">RESTORE</h2><p><span class="syn">RESTORE</span></p><div class="en"><p>Liberty BASIC command. Moves the DATA pointer back to the first DATA item, so the next READ starts again from the beginning. Tested on the Linux build b673: three DATA values, two READs, RESTORE, one READ gave the first value again.</p></div><div class="el"><p>Εντολή του Liberty BASIC. Επαναφέρει τον δείκτη των DATA στο πρώτο στοιχείο, ώστε το επόμενο READ να ξεκινήσει πάλι από την αρχή. Δοκιμή στο Linux build b673: τρία DATA, δύο READ, RESTORE και ένα READ ξαναέδωσε την πρώτη τιμή.</p></div><pre>data 1, 2, 3
+read a
+read b
+restore
+read c
+print a; &quot; &quot;; b; &quot; &quot;; c</pre><pre class="out">1 2 1</pre>
+<div class="foot">Freedom Basic help - build 698 - generated 2026-12-30</div></body></html>

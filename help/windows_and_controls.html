@@ -1,0 +1,277 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Windows and controls — Freedom BASIC Help</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Windows and controls in Freedom BASIC: !readonly (TEXTBOX, read only), BMPBUTTON, BUTTON, CHECKBOX, COMBOBOX, CONFIRM, CURSOR, Designer QB: controls and real windows, FILEDIALOG and more. Syntax, explanation and a runnable example for each, in English and Greek.">
+<link rel="canonical" href="https://freedombasic.github.io/help/windows_and_controls.html">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:1em auto;padding:0 1em;color:#222}
+h1{border-bottom:2px solid #08c}h2{margin-top:1.6em;border-bottom:1px solid #ccc}
+pre{background:#f4f4f4;padding:.6em;overflow:auto;border-left:3px solid #08c}
+pre.out{border-left-color:#2a2;background:#f0f8f0}.syn{font-family:Consolas,monospace;background:#eef;padding:.2em .4em}
+.el{display:none}body.lang-el .el{display:block}body.lang-el .en{display:none}
+nav a{margin-right:.8em}.foot{margin-top:3em;color:#777;font-size:.8em}.bar{float:right}
+.warn{color:#a50}</style><script>function L(l){document.body.className='lang-'+l;try{localStorage.setItem('fblang',l)}catch(e){}}document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fblang');if(s)L(s)}catch(e){}})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);background:var(--bg);
+ line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+ padding:.9rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+.sitebar .sp{margin-left:auto}
+h1{border-bottom:2px solid var(--acc);padding-bottom:.3rem;font-size:1.9rem;letter-spacing:-.02em}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.25rem;
+ scroll-margin-top:1rem}
+a{color:var(--acc)}
+pre{background:#f6f8fa;padding:.75rem .9rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+pre.out{border-left-color:#2a9d4a;background:#f2faf4}
+.syn{font-family:ui-monospace,Consolas,monospace;background:#eef3f8;padding:.15em .45em;
+ border-radius:3px;font-size:.9rem}
+.bar{float:right;font-size:.9rem}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+nav a{margin-right:.8rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}.sitebar .sp{margin-left:0;width:100%}}
+</style>
+<script>try{var s=localStorage.getItem('fblang');if(s)document.documentElement.setAttribute('data-l',s)}catch(e){}</script>
+</head><body class="lang-en">
+<div class="sitebar"><a class="brand" href="../">Freedom BASIC</a>
+<a href="../">Home</a><a href="./">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a>
+<span class="sp"></span><a href="#" onclick="L('en');return false">English</a>
+<a href="#" onclick="L('el');return false">Ελληνικά</a></div><h1>Windows and controls</h1><h2 id="readonly_textbox_read_only">!readonly (TEXTBOX, read only)</h2><p><span class="syn">PRINT #w.t, &quot;!readonly&quot;  |  PRINT #w.t, &quot;!readonly off&quot;</span></p><div class="en"><p>Makes a TEXTBOX read only. The text can still be read (`!contents?`), selected and copied, but it cannot be typed over, deleted or pasted into; your program can still change it with `PRINT #w.t, &quot;text&quot;`. `&quot;!readonly off&quot;` makes it editable again. Unlike `!disable` the box is not greyed out and can take the focus. Added 2026-12-24 (Windows and Linux).</p></div><div class="el"><p>Κάνει ένα TEXTBOX μόνο για ανάγνωση. Το κείμενο μπορεί ακόμα να διαβαστεί (`!contents?`), να επιλεγεί και να αντιγραφεί, αλλά δεν μπορεί να πληκτρολογηθεί από πάνω, να σβηστεί ή να γίνει επικόλληση· το πρόγραμμά σου όμως μπορεί να το αλλάξει με `PRINT #w.t, &quot;κείμενο&quot;`. Το `&quot;!readonly off&quot;` το ξανακάνει επεξεργάσιμο. Σε αντίθεση με το `!disable`, το πεδίο δεν γκριζάρει και μπορεί να πάρει focus. Προστέθηκε 24-12-2026 (Windows και Linux).</p></div><pre>nomainwin
+textbox #w.t, 10, 10, 160, 25
+open &quot;t&quot; for window as #w
+print #w.t, &quot;can only be read&quot;
+print #w.t, &quot;!readonly&quot;
+wait</pre><p class="warn"><i>Not run in the automatic check: opens a real window</i></p><h2 id="bmpbutton">BMPBUTTON</h2><p><span class="syn">BMPBUTTON #w.name, &quot;file.bmp&quot;, [branch], UL, x, y</span></p><div class="en"><p>A button that shows a bitmap picture instead of a caption.</p></div><div class="el"><p>Ένα κουμπί που δείχνει εικόνα bitmap αντί για κείμενο.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill red&quot;
+print #g, &quot;getbmp a 0 0 20 20&quot;
+bmpsave &quot;a&quot;, &quot;b.bmp&quot;
+close #g
+bmpbutton #w.b, &quot;b.bmp&quot;, [c], UL, 10, 10
+open &quot;bb&quot; for window as #w
+print &quot;ok&quot;
+close #w
+end
+[c]
+wait</pre><pre class="out">ok</pre><h2 id="button">BUTTON</h2><p><span class="syn">BUTTON #w.name, &quot;caption&quot;, [branch], UL, x, y, w, h</span></p><div class="en"><p>A push button. When it is clicked, the program jumps to [branch]. Send it &quot;!disable&quot;, &quot;!enable&quot;, &quot;!show&quot;, &quot;!hide&quot; or a new caption string.</p></div><div class="el"><p>Ένα κουμπί. Όταν πατηθεί, το πρόγραμμα πηγαίνει στο [branch]. Στείλε του &quot;!disable&quot;, &quot;!enable&quot;, &quot;!show&quot;, &quot;!hide&quot; ή νέο κείμενο.</p></div><pre>nomainwin
+button #w.b, &quot;Hi&quot;, [clk], UL, 10, 10, 60, 25
+open &quot;b&quot; for window as #w
+print #w.b, &quot;Bye&quot;
+print #w.b, &quot;!disable&quot;
+print &quot;ok&quot;
+close #w
+end
+[clk]
+wait</pre><pre class="out">ok</pre><h2 id="checkbox">CHECKBOX</h2><p><span class="syn">CHECKBOX #w.name, &quot;caption&quot;, [setBranch], [resetBranch], x, y, w, h</span></p><div class="en"><p>A tick box. &quot;set&quot; ticks it, &quot;reset&quot; clears it, &quot;value? v$&quot; returns &quot;set&quot; or &quot;reset&quot;.</p></div><div class="el"><p>Ένα κουτί επιλογής. Το &quot;set&quot; το τσεκάρει, το &quot;reset&quot; το καθαρίζει, το &quot;value? v$&quot; επιστρέφει &quot;set&quot; ή &quot;reset&quot;.</p></div><pre>nomainwin
+checkbox #w.c, &quot;opt&quot;, [s], [r], 10, 10, 60, 20
+open &quot;c&quot; for window as #w
+print #w.c, &quot;set&quot;
+print #w.c, &quot;value? v$&quot;
+print v$
+print #w.c, &quot;reset&quot;
+print #w.c, &quot;value? v$&quot;
+print v$
+close #w
+end
+[s]
+wait
+[r]
+wait</pre><pre class="out">set
+reset</pre><h2 id="combobox">COMBOBOX</h2><p><span class="syn">COMBOBOX #w.name, array$(, [branch], x, y, w, h</span></p><div class="en"><p>A drop-down list; uses the same commands as LISTBOX.</p></div><div class="el"><p>Μια αναδιπλούμενη λίστα· ίδιες εντολές με το LISTBOX.</p></div><pre>nomainwin
+dim a$(2)
+a$(1) = &quot;x&quot;
+a$(2) = &quot;y&quot;
+combobox #w.c, a$(, [sel], 10, 10, 80, 60
+open &quot;c&quot; for window as #w
+print #w.c, &quot;selectindex 2&quot;
+print #w.c, &quot;selection? s$&quot;
+print s$
+close #w
+end
+[sel]
+wait</pre><pre class="out">y</pre><h2 id="confirm">CONFIRM</h2><p><span class="syn">CONFIRM &quot;question&quot;; answer$</span></p><div class="en"><p>Asks a yes/no question. answer$ becomes &quot;yes&quot; or &quot;no&quot;.</p></div><div class="el"><p>Κάνει ερώτηση ναι/όχι. Το answer$ γίνεται &quot;yes&quot; ή &quot;no&quot;.</p></div><pre>nomainwin
+confirm &quot;Continue?&quot;; a$
+print a$</pre><p class="warn"><i>Not run in the automatic check: opens a dialog box and waits for a click</i></p><h2 id="cursor">CURSOR</h2><p><span class="syn">CURSOR style</span></p><div class="en"><p>Liberty BASIC command. Changes the mouse cursor over the program window. Styles: hourglass (or wait), arrow (or normal), crosshair (or cross), hand. Fixed in b677: before, &quot;hourglass&quot; was not recognised and the cursor stayed an arrow. Tested on the Linux build: commands accepted. Tested on Windows b677: CURSOR hourglass showed the Windows busy cursor (a spinning circle on Windows 11) and CURSOR normal brought the arrow back.</p></div><div class="el"><p>Εντολή του Liberty BASIC. Αλλάζει τον δείκτη του ποντικιού πάνω στο παράθυρο του προγράμματος. Στυλ: hourglass (ή wait), arrow (ή normal), crosshair (ή cross), hand. Διορθώθηκε στο b677: πριν, το &quot;hourglass&quot; δεν αναγνωριζόταν και ο δείκτης έμενε βέλος. Δοκιμή στο Linux: οι εντολές έγιναν δεκτές. Δοκιμή στα Windows b677: το CURSOR hourglass έδειξε τον δείκτη αναμονής των Windows (κύκλος που γυρίζει στα Windows 11) και το CURSOR normal επανέφερε το βέλος.</p></div><pre>nomainwin
+open &quot;demo&quot; for window as #w
+cursor hourglass
+cursor normal
+print &quot;ok&quot;
+close #w</pre><p class="warn"><i>Not run in the automatic check: needs a window</i></p><h2 id="designer_qb_controls_and_real_windows">Designer QB: controls and real windows</h2><p><span class="syn">Freedom Designer QB (v0.29) + controls.inc (v0.13)</span></p><div class="en"><p>The Designer written in QB64 (FreedomDesigner_QB_v0.29.bas, with controls.inc next to it) places Button, TextBox, Label, CheckBox, RadioButton, ListBox, Frame, ProgressBar, ComboBox, Timer, Image and MenuBar. ListBox and ComboBox get their items from the caption, separated by `;`; the caption of a ProgressBar is its value 0-100 (`UiSetValue`, `UiValue%`). The caption of a Timer is its interval in milliseconds (event `Form1_tm1_Tick`; `UiEnable` starts/stops it, `UiSetInterval` changes it). The caption of an Image is the file name (BMP, PNG, JPG; relative names are looked for in the current folder, so a full path is safest); event `_Click`, `UiSetImage` changes the picture. The caption of a MenuBar describes the menus: `File:New,Open,-,Exit;Help:About` (menus separated by `;`, items by `,`, `-` = separator line, `:` between the menu title and its items); an item can have a shortcut after `@`: `Open@Ctrl+O`, `Run@F5` (F1..F12 and Ctrl+A..Z; in the one-window mode only the F keys reach the program, Ctrl keys need the real-windows mode); every item gets its own Sub, e.g. `Form1_mn1_Open_Click`; a form can have one MenuBar (`UiMenuBar`). Properties: Enabled, Visible, Fore and Back colour (`UiEnable`, `UiVisible`, `UiColor`); a Button also has the property On click (click the row to open a menu: nothing / open a form / open a form and close this one / close this form / end the program; `UiOpens`, `UiButtonExit`, 2026-12-08) (so `|` and `;` cannot be used inside captions). Radio buttons inside the same Frame are one group. Events are written as Subs: `Form1_b1_Click` (Button, CheckBox, RadioButton, ListBox), `Form1_t1_Enter` (TextBox, ListBox), `Form1_Close`. A form has the property Window type (click the row; a menu): one of the 13 window types `window` (default), `window_nf`, `dialog`, `dialog_modal`, `dialog_nf`, `dialog_nf_modal`, `graphics`, `graphics_nf`, `graphics_fs`, `graphics_nsb`, `graphics_nf_nsb`, `text`, `text_fs`, written as `UiFormType &quot;Form1&quot;, &quot;dialog_modal&quot;`, plus the tick always on top (`UiFormStyle &quot;Form1&quot;, 16`) (2026-12-10). In the REAL windows mode a `window`/`graphics`/`text` form can be maximized and resized and the form grows with its window (the controls keep their places), `_nf` and `dialog` forms keep their size, `_fs` fills the screen, and a `modal` form blocks the clicks and keys of the other windows (needs Freedom v1.00.04). In the one-window mode `modal` = modal, `_nf` = cannot be dragged, `_fs` = fills the screen without title bar. Older projects with the five ticks (`UiFormStyle` 1..8) are turned into the nearest type when loaded. The Designer window itself grows when you maximize it (v0.28). A form is renamed by clicking its Name in the properties (the Subs `Old_..._Click` and the `&quot;Old&quot;` texts in the code of all forms are renamed too) and deleted with the Delete form button (click twice). F6 copies the selected control and F7 pastes it (also into another form; the copy gets a new name and a new empty handler Sub). F2 saves, F3 loads, F4 language, F5 runs the project (the path of the Freedom program is kept in FreedomExe.txt). The Windows button switches between ONE (all forms in one window) and REAL (every form is a real window, uses `UiRealWindows`; Freedom only). Toolkit calls: `UiMenuBar`, `UiTimer`, `UiImage`, `UiProgressBar`, `UiComboBox`, `UiRadio`, `UiListBox`, `UiFrame`, `UiListAdd`, `UiListClear`, `UiListIndex%`, `UiListText$`, `UiListCount%`, `UiListSelect`, `UiRadioSelect`. Added 2026-12-07.</p></div><div class="el"><p>Ο Designer γραμμένος σε QB64 (FreedomDesigner_QB_v0.29.bas, με το controls.inc δίπλα) βάζει Button, TextBox, Label, CheckBox, RadioButton, ListBox, Frame, ProgressBar, ComboBox, Timer, Image και MenuBar. Τα ListBox και ComboBox παίρνουν τα στοιχεία από το caption, χωρισμένα με `;`· το caption του ProgressBar είναι η τιμή του 0-100 (`UiSetValue`, `UiValue%`). Το caption του Timer είναι το διάστημα σε milliseconds (event `Form1_tm1_Tick`· το `UiEnable` το ξεκινά/σταματά, το `UiSetInterval` το αλλάζει). Το caption της Image είναι το όνομα αρχείου (BMP, PNG, JPG· τα σχετικά ονόματα ψάχνονται στον τρέχοντα φάκελο, άρα η πλήρης διαδρομή είναι ασφαλέστερη)· event `_Click`, το `UiSetImage` αλλάζει την εικόνα. Το caption του MenuBar περιγράφει τα μενού: `File:New,Open,-,Exit;Help:About` (τα μενού χωρίζονται με `;`, τα στοιχεία με `,`, το `-` = γραμμή διαχωρισμού, το `:` ανάμεσα στον τίτλο του μενού και στα στοιχεία του)· ένα στοιχείο μπορεί να έχει συντόμευση μετά το `@`: `Open@Ctrl+O`, `Run@F5` (F1..F12 και Ctrl+A..Z· στη λειτουργία ενός παραθύρου φτάνουν μόνο τα πλήκτρα F, τα Ctrl θέλουν τη λειτουργία πραγματικών παραθύρων)· κάθε στοιχείο παίρνει δικό του Sub, π.χ. `Form1_mn1_Open_Click`· μια φόρμα έχει ένα MenuBar (`UiMenuBar`). Ιδιότητες: Enabled, Visible, χρώμα γραμμάτων και φόντου (`UiEnable`, `UiVisible`, `UiColor`)· το Button έχει και την ιδιότητα Στο κλικ (πάτησε τη γραμμή και ανοίγει μενού: τίποτα / άνοιξε φόρμα / άνοιξε φόρμα και κλείσε αυτή / κλείσε τη φόρμα / τέλος προγράμματος· `UiOpens`, `UiButtonExit`, 08-12-2026) (άρα δεν χρησιμοποιούνται `|` και `;` μέσα στα captions). Τα radio μέσα στο ίδιο Frame είναι μία ομάδα. Τα events γράφονται ως Sub: `Form1_b1_Click` (Button, CheckBox, RadioButton, ListBox), `Form1_t1_Enter` (TextBox, ListBox), `Form1_Close`. Μια φόρμα έχει την ιδιότητα Τύπος παραθύρου (πάτησε τη γραμμή· μενού): ένας από τους 13 τύπους παραθύρου `window` (προεπιλογή), `window_nf`, `dialog`, `dialog_modal`, `dialog_nf`, `dialog_nf_modal`, `graphics`, `graphics_nf`, `graphics_fs`, `graphics_nsb`, `graphics_nf_nsb`, `text`, `text_fs`, που γράφεται ως `UiFormType &quot;Form1&quot;, &quot;dialog_modal&quot;`, και το τικ πάντα μπροστά (`UiFormStyle &quot;Form1&quot;, 16`) (10-12-2026). Στη λειτουργία REAL παραθύρων μια φόρμα `window`/`graphics`/`text` μεγιστοποιείται και αλλάζει μέγεθος και η φόρμα μεγαλώνει μαζί με το παράθυρο (τα controls μένουν στη θέση τους), οι φόρμες `_nf` και `dialog` κρατούν το μέγεθός τους, η `_fs` γεμίζει την οθόνη και μια φόρμα `modal` μπλοκάρει τα κλικ και τα πλήκτρα των άλλων παραθύρων (θέλει Freedom v1.00.04). Στη λειτουργία ενός παραθύρου `modal` = modal, `_nf` = δεν σέρνεται, `_fs` = γεμίζει την οθόνη χωρίς τίτλο. Παλιότερα projects με τα πέντε τικ (`UiFormStyle` 1..8) μετατρέπονται στον πιο κοντινό τύπο όταν φορτώνονται. Το ίδιο το παράθυρο του Designer μεγαλώνει όταν το μεγιστοποιείς (v0.28). Μια φόρμα μετονομάζεται πατώντας το Name στις ιδιότητες (μετονομάζονται και τα Subs `Old_..._Click` και τα κείμενα `&quot;Old&quot;` στον κώδικα όλων των φορμών) και διαγράφεται με το κουμπί Delete form (δύο κλικ). Το F6 αντιγράφει το επιλεγμένο control και το F7 το επικολλά (και σε άλλη φόρμα· το αντίγραφο παίρνει νέο όνομα και νέο κενό Sub). F2 αποθήκευση, F3 φόρτωση, F4 γλώσσα, F5 τρέχει το project (η διαδρομή του προγράμματος Freedom κρατιέται στο FreedomExe.txt). Το κουμπί Windows εναλλάσσει ONE (όλες οι φόρμες σε ένα παράθυρο) και REAL (κάθε φόρμα είναι πραγματικό παράθυρο, χρησιμοποιεί `UiRealWindows`· μόνο Freedom). Κλήσεις του toolkit: `UiRadio`, `UiListBox`, `UiFrame`, `UiListAdd`, `UiListClear`, `UiListIndex%`, `UiListText$`, `UiListCount%`, `UiListSelect`, `UiRadioSelect`. Προστέθηκε 07-12-2026.</p></div><pre>print &quot;Open FreedomDesigner_QB_v0.12.bas in Freedom and press F5 there&quot;</pre><p class="warn"><i>Not run in the automatic check: tool</i></p><h2 id="filedialog">FILEDIALOG</h2><p><span class="syn">FILEDIALOG &quot;title&quot;, &quot;*.txt&quot;, file$</span></p><div class="en"><p>Shows a file-open dialog. file$ receives the chosen path, or an empty string if cancelled.</p></div><div class="el"><p>Εμφανίζει διάλογο επιλογής αρχείου. Το file$ παίρνει τη διαδρομή ή κενό αν ακυρωθεί.</p></div><pre>nomainwin
+filedialog &quot;Open&quot;, &quot;*.txt&quot;, f$
+print f$</pre><p class="warn"><i>Not run in the automatic check: opens a dialog box</i></p><h2 id="forms_and_the_designer">Forms and the Designer</h2><p><span class="syn">&#x27;Freedom Form Designer</span></p><div class="en"><p>Freedom Form Designer draws the window and writes the form code; the code of the application stays with the programmer. Code &gt; Add include file... adds `&#x27;$INCLUDE:&#x27;name.inc&#x27;` and copies the file. `inc/exit.inc` asks &quot;Do you want to exit the program?&quot; before closing (English by default; `lang$ = &quot;EL&quot;` gives Greek). The Designer itself is bilingual (Options &gt; Language). It has a Button Designer, Icon Designer and a toolbar-button editor. A frame label is written as two statictexts and merged back on Load.</p></div><div class="el"><p>Το Freedom Form Designer σχεδιάζει το παράθυρο και γράφει τον κώδικα της φόρμας· ο κώδικας της εφαρμογής μένει στον προγραμματιστή. Το Code &gt; Add include file... προσθέτει `&#x27;$INCLUDE:&#x27;name.inc&#x27;` και αντιγράφει το αρχείο. Το `inc/exit.inc` ρωτά «Do you want to exit the program?» πριν κλείσει (αγγλικά από προεπιλογή· με `lang$ = &quot;EL&quot;` ελληνικά). Ο ίδιος ο Designer είναι δίγλωσσος (Options &gt; Language). Έχει Button Designer, Icon Designer και επεξεργαστή κουμπιών toolbar. Μια ετικέτα με πλαίσιο γράφεται ως δύο statictext και ενώνεται ξανά στο Load.</p></div><pre>print &quot;Open Freedom Form Designer from the IDE&quot;</pre><p class="warn"><i>Not run in the automatic check: tool</i></p><h2 id="graphicbox">GRAPHICBOX</h2><p><span class="syn">GRAPHICBOX #w.name, x, y, w, h</span></p><div class="en"><p>A drawing area inside a window; it accepts the same commands as a graphics window.</p></div><div class="el"><p>Μια περιοχή σχεδίασης μέσα σε παράθυρο· δέχεται τις ίδιες εντολές με παράθυρο γραφικών.</p></div><pre>nomainwin
+graphicbox #w.g, 10, 10, 50, 50
+open &quot;gb&quot; for window as #w
+print #w.g, &quot;fill red&quot;
+print #w.g, &quot;flush&quot;
+print &quot;ok&quot;
+close #w</pre><pre class="out">ok</pre><h2 id="grid_lb5">GRID (LB5)</h2><p><span class="syn">GRID #win.g, x, y, w, h / GRID #w.g, a$(), [clicked], x, y, w, h</span></p><div class="en"><p>Liberty BASIC 5 table control. Messages: `value`, `setvalue`, `selectxy`, `cellxy`, `columnnames`, `columnwidths`, `rownames`, `rowlabelwidth`, `reload`, `save`, `debug`, `setfocus`. A branch label after the array fires on a click; `cellxy$()` then gives the cell. Clicking a cell selects it (blue frame). An unknown message name stops the program with &quot;Message not understood: #win.ctl name&quot;.</p></div><div class="el"><p>Πίνακας (control) του Liberty BASIC 5. Μηνύματα: `value`, `setvalue`, `selectxy`, `cellxy`, `columnnames`, `columnwidths`, `rownames`, `rowlabelwidth`, `reload`, `save`, `debug`, `setfocus`. Ένα label μετά τον πίνακα εκτελείται με κλικ· το `cellxy$()` δίνει τότε το κελί. Το κλικ σε κελί το επιλέγει (μπλε πλαίσιο). Άγνωστο όνομα μηνύματος σταματά το πρόγραμμα με «Message not understood: #win.ctl name».</p></div><pre>nomainwin
+grid #w.g, 10, 10, 300, 120
+open &quot;grid&quot; for window as #w
+print #w.g, &quot;columnnames A B C&quot;
+wait</pre><p class="warn"><i>Not run in the automatic check: needs a window</i></p><h2 id="groupbox">GROUPBOX</h2><p><span class="syn">GROUPBOX #w.name, &quot;caption&quot;, x, y, w, h</span></p><div class="en"><p>A frame with a caption drawn around other controls.</p></div><div class="el"><p>Ένα πλαίσιο με τίτλο γύρω από άλλα controls.</p></div><pre>nomainwin
+groupbox #w.g, &quot;Group&quot;, 5, 5, 120, 70
+open &quot;g&quot; for window as #w
+print &quot;ok&quot;
+close #w</pre><pre class="out">ok</pre><h2 id="htmlviewer">HTMLVIEWER</h2><p><span class="syn">HTMLVIEWER #win.h, x, y, w, h</span></p><div class="en"><p>Freedom extension (not in Liberty BASIC): an HTML browser control. Commands: `&quot;navigate https://...&quot;`, `&quot;loadfile help.html&quot;`, `&quot;html &lt;h1&gt;Hi&lt;/h1&gt;&quot;`, `&quot;back&quot;`, `&quot;forward&quot;` and more. Since 2026-11-12.</p></div><div class="el"><p>Επέκταση του Freedom (όχι στο Liberty BASIC): control προβολής HTML. Εντολές: `&quot;navigate https://...&quot;`, `&quot;loadfile help.html&quot;`, `&quot;html &lt;h1&gt;Hi&lt;/h1&gt;&quot;`, `&quot;back&quot;`, `&quot;forward&quot;` κ.ά. Από 12-11-2026.</p></div><pre>nomainwin
+htmlviewer #w.h, 10, 10, 300, 200
+open &quot;html&quot; for window as #w
+print #w.h, &quot;html &lt;h1&gt;Hello&lt;/h1&gt;&quot;
+wait</pre><p class="warn"><i>Not run in the automatic check: needs a window</i></p><h2 id="listbox">LISTBOX</h2><p><span class="syn">LISTBOX #w.name, array$(, [branch], x, y, w, h</span></p><div class="en"><p>A list of choices taken from a string array (note the open parenthesis). Commands: &quot;select text&quot;, &quot;selectindex n&quot;, &quot;selection? s$&quot;, &quot;selectionindex? i&quot;, &quot;count? n&quot;, &quot;reload&quot;.</p></div><div class="el"><p>Μια λίστα επιλογών από πίνακα κειμένων (πρόσεξε την ανοιχτή παρένθεση). Εντολές: &quot;select κείμενο&quot;, &quot;selectindex n&quot;, &quot;selection? s$&quot;, &quot;selectionindex? i&quot;, &quot;count? n&quot;, &quot;reload&quot;.</p></div><pre>nomainwin
+dim a$(3)
+a$(1) = &quot;x&quot;
+a$(2) = &quot;y&quot;
+a$(3) = &quot;z&quot;
+listbox #w.l, a$(, [sel], 10, 10, 80, 60
+open &quot;l&quot; for window as #w
+print #w.l, &quot;select y&quot;
+print #w.l, &quot;selection? s$&quot;
+print s$
+print #w.l, &quot;selectindex 3&quot;
+print #w.l, &quot;selectionindex? i&quot;
+print i
+print #w.l, &quot;count? n&quot;
+print n
+close #w
+end
+[sel]
+wait</pre><pre class="out">y
+3
+3</pre><h2 id="listview">LISTVIEW</h2><p><span class="syn">LISTVIEW #win.name, items$(, [label], x, y, w, h</span></p><div class="en"><p>A grid with columns (Windows list view). This is the form Freedom Designer generates. Commands, sent with PRINT #win.name, &quot;...&quot;: columns A|B|C (sets all columns, so you can redefine the layout at any time), colwidths 60 200 60, addcolumn, deletecolumn, addrow 1|Spoke|10 (cells separated by |), insertrow, deleterow, clearrows, setcell row col text, cell? row col var$, rows? v, colcount? v, rowheight n. Tested on Windows b661: columns Code|Item|Qty, two rows, clearrows, then columns Name|Price with two new rows gave a Name|Price grid; setcell 2 2 13.5 and cell? 2 2 returned 13.5; rows? gave 2 and colcount? gave 2. A simpler second form without an array also exists: LISTVIEW #win.name, x, y, w, h with &quot;addcolumn Name Width&quot;, &quot;additem A|B|C&quot;, &quot;removeitem n&quot;, &quot;clear&quot;, &quot;count? v&quot;. In that form &quot;clear&quot; removes only the rows and the columns stay, so use the first form when you need different columns for different jobs. Newer messages: &quot;sortable on|off&quot; (clicking a column header sorts the rows, numeric if the column holds numbers like 5 €, a second click reverses; on by default, Windows and Linux), &quot;edit on|off&quot; (double-click a cell to edit it, Enter accepts, Esc cancels; the handler runs and &quot;lastedit? r c&quot; gives the row and column, r = -1 for the header), cell? row col var$ and setcell row col text. Added 2026-11-17.</p></div><div class="el"><p>Πίνακας με στήλες (list view των Windows). Αυτή είναι η μορφή που παράγει το Freedom Designer. Εντολές, με PRINT #win.name, &quot;...&quot;: columns Α|Β|Γ (ορίζει όλες τις στήλες, άρα αλλάζεις διάταξη όποτε θες), colwidths 60 200 60, addcolumn, deletecolumn, addrow 1|Spoke|10 (κελιά χωρισμένα με |), insertrow, deleterow, clearrows, setcell γραμμή στήλη κείμενο, cell? γραμμή στήλη μεταβλητή$, rows? v, colcount? v, rowheight n. Δοκιμή στα Windows b661: με columns Code|Item|Qty, δύο γραμμές, clearrows και μετά columns Name|Price με δύο νέες γραμμές προέκυψε πίνακας Name|Price· το setcell 2 2 13.5 και το cell? 2 2 επέστρεψαν 13.5· το rows? έδωσε 2 και το colcount? έδωσε 2. Υπάρχει και απλούστερη δεύτερη μορφή χωρίς πίνακα: LISTVIEW #win.name, x, y, w, h με &quot;addcolumn Όνομα Πλάτος&quot;, &quot;additem Α|Β|Γ&quot;, &quot;removeitem n&quot;, &quot;clear&quot;, &quot;count? v&quot;. Σε εκείνη το &quot;clear&quot; αδειάζει μόνο τις γραμμές και οι στήλες μένουν, οπότε όταν θέλεις διαφορετικές στήλες για διαφορετικές εργασίες χρησιμοποίησε την πρώτη μορφή. Νεότερα μηνύματα: &quot;sortable on|off&quot; (το κλικ στην επικεφαλίδα στήλης ταξινομεί τις γραμμές, αριθμητικά αν η στήλη έχει αριθμούς όπως 5 €, δεύτερο κλικ αντιστρέφει· προεπιλογή on, Windows και Linux), &quot;edit on|off&quot; (διπλό κλικ σε κελί το επεξεργάζεται, Enter αποδοχή, Esc ακύρωση· εκτελείται ο handler και το &quot;lastedit? r c&quot; δίνει γραμμή και στήλη, r = -1 για την επικεφαλίδα), cell? γραμμή στήλη μεταβλητή$ και setcell γραμμή στήλη κείμενο. Προστέθηκε 17-11-2026.</p></div><pre>nomainwin
+dim it$(20)
+listview #w.l, it$(, [pick], 10,10,380,140
+open &quot;demo&quot; for window as #w
+print #w.l, &quot;columns Name|Price&quot;
+print #w.l, &quot;addrow Hub|9.5&quot;
+print #w.l, &quot;rows? n&quot;
+print n
+wait
+[pick]
+wait</pre><p class="warn"><i>Not run in the automatic check: needs a window; checked on Windows b661</i></p><h2 id="menu">MENU</h2><p><span class="syn">MENU #w, &quot;title&quot;, &quot;item&quot;, [branch], |, &quot;item&quot;, [branch]</span></p><div class="en"><p>Adds a drop-down menu to a window. A | makes a separator line. Put &amp; before a letter for the keyboard shortcut. Menu text may be written without quotes.</p></div><div class="el"><p>Προσθέτει αναδιπλούμενο μενού στο παράθυρο. Το | βάζει διαχωριστική γραμμή. Το &amp; πριν από γράμμα ορίζει συντόμευση. Το κείμενο του μενού μπορεί να γραφτεί και χωρίς εισαγωγικά.</p></div><pre>nomainwin
+menu #w, &quot;&amp;File&quot;, &quot;&amp;Open&quot;, [o], |, &quot;E&amp;xit&quot;, [x]
+open &quot;m&quot; for window as #w
+print &quot;menu&quot;
+close #w
+end
+[o]
+wait
+[x]
+wait</pre><pre class="out">menu</pre><h2 id="nomenu">NOMENU</h2><p><span class="syn">NOMENU</span></p><div class="en"><p>Liberty BASIC command. Placed before OPEN, it makes the next window open without a menu bar. Tested on the Linux build b673: the window opened and the program continued.</p></div><div class="el"><p>Εντολή του Liberty BASIC. Μπαίνει πριν από το OPEN και κάνει το επόμενο παράθυρο να ανοίξει χωρίς γραμμή μενού. Δοκιμή στο Linux build b673: το παράθυρο άνοιξε και το πρόγραμμα συνέχισε.</p></div><pre>nomainwin
+nomenu
+open &quot;demo&quot; for window as #w
+print &quot;ok&quot;
+close #w</pre><p class="warn"><i>Not run in the automatic check: needs a window</i></p><h2 id="notice">NOTICE</h2><p><span class="syn">NOTICE &quot;message&quot;</span></p><div class="en"><p>Shows a message box with an OK button.</p></div><div class="el"><p>Εμφανίζει πλαίσιο μηνύματος με κουμπί OK.</p></div><pre>nomainwin
+notice &quot;hello&quot;
+print &quot;done&quot;</pre><p class="warn"><i>Not run in the automatic check: opens a dialog box and waits for a click</i></p><h2 id="open_for_window">OPEN ... FOR WINDOW</h2><p><span class="syn">OPEN &quot;title&quot; FOR WINDOW AS #w</span></p><div class="en"><p>Opens a window. Set WindowWidth, WindowHeight, UpperLeftX and UpperLeftY before opening it. Controls declared before OPEN (BUTTON, TEXTBOX...) appear inside it. Commands go to the window with PRINT #w, &quot;...&quot;.</p></div><div class="el"><p>Ανοίγει ένα παράθυρο. Όρισε τα WindowWidth, WindowHeight, UpperLeftX και UpperLeftY πριν το ανοίξεις. Τα controls που δηλώνονται πριν το OPEN (BUTTON, TEXTBOX...) εμφανίζονται μέσα του. Οι εντολές στέλνονται με PRINT #w, &quot;...&quot;.</p></div><pre>nomainwin
+WindowWidth = 300
+WindowHeight = 200
+open &quot;demo&quot; for window as #w
+print #w, &quot;trapclose [q]&quot;
+print &quot;open&quot;
+close #w
+[q]</pre><pre class="out">open</pre><h2 id="popupmenu">POPUPMENU</h2><p><span class="syn">POPUPMENU &quot;item1&quot;, [branch1], &quot;item2&quot;, [branch2] ...</span></p><div class="en"><p>Liberty BASIC command. Shows a popup menu at the mouse position. When the user chooses an item the program jumps to the branch label next to it. Tested on Windows b673: a menu with Apple and Pear appeared and choosing each one jumped to its branch.</p></div><div class="el"><p>Εντολή του Liberty BASIC. Εμφανίζει αναδυόμενο μενού στη θέση του ποντικιού. Όταν ο χρήστης διαλέξει ένα στοιχείο, το πρόγραμμα πηγαίνει στην ετικέτα που το συνοδεύει. Δοκιμή στα Windows b673: εμφανίστηκε μενού με Apple και Pear και η επιλογή του καθενός πήγε στον σωστό κλάδο.</p></div><pre>nomainwin
+button #w.b, &quot;Menu&quot;, [pop], 10, 10, 80, 25
+statictext #w.r, &quot;&quot;, 10, 50, 200, 20
+open &quot;demo&quot; for window as #w
+wait
+[pop]
+popupmenu &quot;Apple&quot;, [pa], &quot;Pear&quot;, [pb]
+wait
+[pa]
+#w.r &quot;Apple&quot;
+wait
+[pb]
+#w.r &quot;Pear&quot;
+wait</pre><p class="warn"><i>Not run in the automatic check: needs a window and a mouse click</i></p><h2 id="progressbar">PROGRESSBAR</h2><p><span class="syn">PROGRESSBAR #win.name, x, y, w, h</span></p><div class="en"><p>Freedom Basic extension (not in Liberty BASIC). A progress bar. Commands: #win.name &quot;range min max&quot;, #win.name &quot;value n&quot;, #win.name &quot;value? v&quot;. Tested on Windows b652: after range 0 100 and value 40 the bar was 40% full and value? returned 40.</p></div><div class="el"><p>Επέκταση του Freedom Basic (δεν υπάρχει στον Liberty BASIC). Μπάρα προόδου. Εντολές: #win.name &quot;range min max&quot;, #win.name &quot;value n&quot;, #win.name &quot;value? v&quot;. Δοκιμή στα Windows b652: με range 0 100 και value 40 η μπάρα γέμισε 40% και το value? επέστρεψε 40.</p></div><pre>nomainwin
+progressbar #w.p, 10,10,200,20
+open &quot;demo&quot; for window as #w
+#w.p &quot;range 0 100&quot;
+#w.p &quot;value 40&quot;
+#w.p &quot;value? a&quot;
+print a
+wait</pre><p class="warn"><i>Not run in the automatic check: needs a window; value tested on Windows only (Linux build does not report it)</i></p><h2 id="prompt">PROMPT</h2><p><span class="syn">PROMPT &quot;question&quot;; answer$</span></p><div class="en"><p>Asks the user to type a value into answer$.</p></div><div class="el"><p>Ζητά από τον χρήστη να πληκτρολογήσει τιμή στο answer$.</p></div><pre>nomainwin
+prompt &quot;Name?&quot;; n$
+print n$</pre><p class="warn"><i>Not run in the automatic check: opens a dialog box and waits for typing</i></p><h2 id="radiobutton">RADIOBUTTON</h2><p><span class="syn">RADIOBUTTON #w.name, &quot;caption&quot;, [setBranch], [resetBranch], x, y, w, h</span></p><div class="en"><p>A round option button; same commands as CHECKBOX.</p></div><div class="el"><p>Ένα στρογγυλό κουμπί επιλογής· ίδιες εντολές με το CHECKBOX.</p></div><pre>nomainwin
+radiobutton #w.r, &quot;one&quot;, [s], [r], 10, 10, 60, 20
+open &quot;r&quot; for window as #w
+print #w.r, &quot;set&quot;
+print #w.r, &quot;value? v$&quot;
+print v$
+close #w
+end
+[s]
+wait
+[r]
+wait</pre><pre class="out">set</pre><h2 id="scan">SCAN</h2><p><span class="syn">SCAN</span></p><div class="en"><p>Liberty BASIC command. Lets the program handle pending window events (button clicks, timers) without stopping, so a long loop does not freeze the windows. Tested on the Linux build b673: SCAN inside a program with a window and a timer ran and continued with the next line.</p></div><div class="el"><p>Εντολή του Liberty BASIC. Επιτρέπει στο πρόγραμμα να επεξεργαστεί τα γεγονότα των παραθύρων (κλικ, χρονιστές) χωρίς να σταματήσει, ώστε ένας μεγάλος βρόχος να μη παγώνει τα παράθυρα. Δοκιμή στο Linux build b673: το SCAN μέσα σε πρόγραμμα με παράθυρο και χρονιστή έτρεξε και συνέχισε στην επόμενη γραμμή.</p></div><pre>nomainwin
+button #w.b, &quot;Click&quot;, [c], 10, 10, 60, 25
+open &quot;demo&quot; for window as #w
+for i = 1 to 5
+    scan
+next i
+print &quot;scan ok&quot;
+wait
+[c] wait</pre><p class="warn"><i>Not run in the automatic check: needs a window</i></p><h2 id="slider">SLIDER</h2><p><span class="syn">SLIDER #win.name, x, y, w, h</span></p><div class="en"><p>Freedom Basic extension (not in Liberty BASIC). A trackbar slider. Same commands as PROGRESSBAR: &quot;range min max&quot;, &quot;value n&quot;, &quot;value? v&quot;. Tested on Windows b652: range 0 100, value 70 put the handle at 70% and value? returned 70.</p></div><div class="el"><p>Επέκταση του Freedom Basic (δεν υπάρχει στον Liberty BASIC). Slider (trackbar). Ίδιες εντολές με το PROGRESSBAR: &quot;range min max&quot;, &quot;value n&quot;, &quot;value? v&quot;. Δοκιμή στα Windows b652: με range 0 100 και value 70 ο δείκτης πήγε στο 70% και το value? επέστρεψε 70.</p></div><pre>nomainwin
+slider #w.s, 10,10,200,30
+open &quot;demo&quot; for window as #w
+#w.s &quot;range 0 100&quot;
+#w.s &quot;value 70&quot;
+#w.s &quot;value? b&quot;
+print b
+wait</pre><p class="warn"><i>Not run in the automatic check: needs a window; value tested on Windows only (Linux build does not report it)</i></p><h2 id="spinner">SPINNER</h2><p><span class="syn">SPINNER #win.name, x, y, w, h</span></p><div class="en"><p>Freedom Basic extension (not in Liberty BASIC). An up/down arrow control without a text box. Commands: &quot;range min max&quot;, &quot;value n&quot;, &quot;value? v&quot;. Tested on Windows b652: range 0 10, value 5 gave value? = 5.</p></div><div class="el"><p>Επέκταση του Freedom Basic (δεν υπάρχει στον Liberty BASIC). Κουμπί πάνω/κάτω χωρίς πλαίσιο κειμένου. Εντολές: &quot;range min max&quot;, &quot;value n&quot;, &quot;value? v&quot;. Δοκιμή στα Windows b652: με range 0 10 και value 5 το value? έδωσε 5.</p></div><pre>nomainwin
+spinner #w.n, 10,10,60,24
+open &quot;demo&quot; for window as #w
+#w.n &quot;range 0 10&quot;
+#w.n &quot;value 5&quot;
+#w.n &quot;value? c&quot;
+print c
+wait</pre><p class="warn"><i>Not run in the automatic check: needs a window; value tested on Windows only (Linux build does not report it)</i></p><h2 id="statictext">STATICTEXT</h2><p><span class="syn">STATICTEXT #w.name, &quot;text&quot;, x, y, w, h</span></p><div class="en"><p>A label. PRINT #w.s, &quot;new text&quot; changes it.</p></div><div class="el"><p>Μια ετικέτα. Το PRINT #w.s, &quot;νέο κείμενο&quot; την αλλάζει.</p></div><pre>nomainwin
+statictext #w.s, &quot;first&quot;, 10, 10, 80, 20
+open &quot;s&quot; for window as #w
+print #w.s, &quot;second&quot;
+print &quot;ok&quot;
+close #w</pre><pre class="out">ok</pre><h2 id="stylebits">STYLEBITS</h2><p><span class="syn">STYLEBITS #win.ctl, _STYLE1 [OR _STYLE2], 0</span></p><div class="en"><p>Sets Windows style bits of a control at creation. Applied for LISTBOX (`_LBS_SORT`, `_LBS_MULTIPLESEL`, `_LBS_EXTENDEDSEL`, `_LBS_NOSEL`), COMBOBOX (`_CBS_SORT`, `_CBS_UPPERCASE`, `_CBS_LOWERCASE`), LISTVIEW (`_LVS_SINGLESEL`, `_LVS_SORTASCENDING`, `_LVS_NOCOLUMNHEADER`, `_LVS_LIST`), TREEVIEW, SLIDER, PROGRESSBAR, TEXTEDITOR (`_ES_READONLY`, `_ES_UPPERCASE`, `_ES_LOWERCASE`, `_ES_CENTER`, `_ES_RIGHT`), CHECKBOX / RADIOBUTTON (`_BS_LEFTTEXT`), TEXTBOX (`_ES_PASSWORD` hides the text, Freedom extension) and STATICTEXT (`_SS_SUNKEN`, `_SS_ETCHEDFRAME`, `_SS_BLACKFRAME`, `_SS_GRAYFRAME`, `_SS_WHITEFRAME`). Freedom Designer writes them as `stylebits` lines before `open`. A TreeView with `_TVS_EDITLABELS` keeps the renamed text.</p></div><div class="el"><p>Ορίζει bits στυλ των Windows σε ένα control κατά τη δημιουργία. Εφαρμόζονται σε LISTBOX (`_LBS_SORT`, `_LBS_MULTIPLESEL`, `_LBS_EXTENDEDSEL`, `_LBS_NOSEL`), COMBOBOX (`_CBS_SORT`, `_CBS_UPPERCASE`, `_CBS_LOWERCASE`), LISTVIEW (`_LVS_SINGLESEL`, `_LVS_SORTASCENDING`, `_LVS_NOCOLUMNHEADER`, `_LVS_LIST`), TREEVIEW, SLIDER, PROGRESSBAR, TEXTEDITOR (`_ES_READONLY`, `_ES_UPPERCASE`, `_ES_LOWERCASE`, `_ES_CENTER`, `_ES_RIGHT`), CHECKBOX / RADIOBUTTON (`_BS_LEFTTEXT`), TEXTBOX (το `_ES_PASSWORD` κρύβει το κείμενο, επέκταση του Freedom) και STATICTEXT (`_SS_SUNKEN`, `_SS_ETCHEDFRAME`, `_SS_BLACKFRAME`, `_SS_GRAYFRAME`, `_SS_WHITEFRAME`). Το Freedom Designer τα γράφει ως γραμμές `stylebits` πριν από το `open`. Ένα TreeView με `_TVS_EDITLABELS` κρατά το νέο κείμενο.</p></div><pre>nomainwin
+textbox #w.t, 10, 10, 150, 25
+stylebits #w.t, _ES_PASSWORD, 0
+open &quot;pw&quot; for window as #w
+wait</pre><p class="warn"><i>Not run in the automatic check: Windows only</i></p><h2 id="tabcontrol">TABCONTROL</h2><p><span class="syn">TABCONTROL #win.name, &quot;Tab1|Tab2|Tab3&quot;, x, y, w, h</span></p><div class="en"><p>A row of tabs. Commands: #win.name &quot;selectindex n&quot; (n from 1), #win.name &quot;select TabName&quot;, #win.name &quot;selection? v$&quot; (v$ becomes the selected tab&#x27;s name). Also supports setfocus, enable, disable, show, hide. Tested on Windows b660: selectindex 2 gave &quot;Two&quot;, select Three gave &quot;Three&quot;.</p></div><div class="el"><p>Σειρά καρτελών. Εντολές: #win.name &quot;selectindex n&quot; (n από το 1), #win.name &quot;select ΌνομαΚαρτέλας&quot;, #win.name &quot;selection? v$&quot; (το v$ παίρνει το όνομα της επιλεγμένης καρτέλας). Δέχεται και setfocus, enable, disable, show, hide. Δοκιμή στα Windows b660: με selectindex 2 πήρα &quot;Two&quot;, με select Three πήρα &quot;Three&quot;.</p></div><pre>nomainwin
+tabcontrol #w.t, &quot;One|Two|Three&quot;, 10,10,330,60
+open &quot;demo&quot; for window as #w
+#w.t &quot;selectindex 2&quot;
+#w.t &quot;selection? t$&quot;
+print t$
+wait</pre><p class="warn"><i>Not run in the automatic check: needs a window; checked on Windows b660</i></p><h2 id="textbox">TEXTBOX</h2><p><span class="syn">TEXTBOX #w.name, x, y, w, h</span></p><div class="en"><p>A one-line text entry. PRINT #w.t, &quot;text&quot; sets its contents; PRINT #w.t, &quot;!contents? var$&quot; reads it.</p></div><div class="el"><p>Ένα πεδίο κειμένου μίας γραμμής. Το PRINT #w.t, &quot;κείμενο&quot; ορίζει το περιεχόμενο· το PRINT #w.t, &quot;!contents? var$&quot; το διαβάζει.</p></div><pre>nomainwin
+textbox #w.t, 10, 10, 100, 25
+open &quot;t&quot; for window as #w
+print #w.t, &quot;abc&quot;
+print #w.t, &quot;!contents? c$&quot;
+print c$
+close #w</pre><pre class="out">abc</pre><h2 id="texteditor">TEXTEDITOR</h2><p><span class="syn">TEXTEDITOR #w.name, x, y, w, h</span></p><div class="en"><p>A multi-line text editor. Read with &quot;!contents? var$&quot;.</p></div><div class="el"><p>Επεξεργαστής κειμένου πολλών γραμμών. Διαβάζεται με &quot;!contents? var$&quot;.</p></div><pre>nomainwin
+texteditor #w.e, 10, 10, 100, 60
+open &quot;e&quot; for window as #w
+print #w.e, &quot;line one&quot;
+print #w.e, &quot;!contents? c$&quot;
+print len(c$) &gt; 0
+close #w</pre><pre class="out">1</pre><h2 id="timer">TIMER</h2><p><span class="syn">TIMER milliseconds, [branch]  /  TIMER 0</span></p><div class="en"><p>Jumps to [branch] every given number of milliseconds while the program waits. TIMER 0 stops it.</p></div><div class="el"><p>Πηγαίνει στο [branch] κάθε δοσμένα χιλιοστά του δευτερολέπτου όσο το πρόγραμμα περιμένει. Το TIMER 0 το σταματά.</p></div><pre>nomainwin
+open &quot;t&quot; for window as #w
+timer 100, [tick]
+wait
+[tick]
+timer 0
+print &quot;tick&quot;
+close #w</pre><pre class="out">tick</pre><h2 id="window_resize_behaviour">Window resize behaviour</h2><p><span class="syn">(automatic)</span></p><div class="en"><p>A form cannot be made smaller than the size it had when it opened (Windows and Linux). When the window is resized, buttons and bmpbuttons keep their size and follow their corner (upper-right, lower-left, lower-right); listview, listbox and texteditor stretch with the window; the extra width/height is shared between the stretching controls, computed from the original rectangles. Since 2026-11-17.</p></div><div class="el"><p>Μια φόρμα δεν μπορεί να γίνει μικρότερη από το μέγεθος που είχε όταν άνοιξε (Windows και Linux). Όταν αλλάζει το μέγεθος του παραθύρου, τα buttons και bmpbuttons κρατούν το μέγεθός τους και ακολουθούν τη γωνία τους (πάνω-δεξιά, κάτω-αριστερά, κάτω-δεξιά)· τα listview, listbox και texteditor τεντώνονται με το παράθυρο· το επιπλέον πλάτος/ύψος μοιράζεται στα τεντώμενα controls, υπολογισμένο από τα αρχικά ορθογώνια. Από 17-11-2026.</p></div><pre>nomainwin
+button #w.b, &quot;OK&quot;, [ok], 200, 150, 60, 25
+open &quot;resize me&quot; for window as #w
+wait
+[ok] close #w : end</pre><p class="warn"><i>Not run in the automatic check: needs a window</i></p><h2 id="windowwidth_windowheight_upperleftx_upperlefty">WINDOWWIDTH / WINDOWHEIGHT / UPPERLEFTX / UPPERLEFTY</h2><p><span class="syn">WindowWidth, WindowHeight, UpperLeftX, UpperLeftY</span></p><div class="en"><p>Liberty BASIC variables. Set them before OPEN to choose the size and position of the next window. After OPEN they hold the size of the window. Tested on the Linux build b673: with no values set, the default window reported 320 x 360 at position 0,0.</p></div><div class="el"><p>Μεταβλητές του Liberty BASIC. Ορίζονται πριν από το OPEN για να επιλέξεις μέγεθος και θέση του επόμενου παραθύρου. Μετά το OPEN κρατούν το μέγεθος του παραθύρου. Δοκιμή στο Linux build b673: χωρίς τιμές, το προεπιλεγμένο παράθυρο έδωσε 320 x 360 στη θέση 0,0.</p></div><pre>nomainwin
+WindowWidth = 400
+WindowHeight = 300
+open &quot;demo&quot; for window as #w
+print WindowWidth; &quot; x &quot;; WindowHeight
+close #w</pre><p class="warn"><i>Not run in the automatic check: needs a window</i></p>
+<div class="foot">Freedom Basic help - build 698 - generated 2026-12-30</div></body></html>

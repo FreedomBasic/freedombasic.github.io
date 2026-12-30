@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sprites — Freedom BASIC Help</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sprites in Freedom BASIC: ADDSPRITE, DRAWSPRITES, REMOVESPRITE, SPRITECOLLIDES, SPRITEMOVEXY, SPRITEORIENT, SPRITEROUND, SPRITESCALE, SPRITEVISIBLE and more. Syntax, explanation and a runnable example for each, in English and Greek.">
+<link rel="canonical" href="https://freedombasic.github.io/help/sprites.html">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:1em auto;padding:0 1em;color:#222}
+h1{border-bottom:2px solid #08c}h2{margin-top:1.6em;border-bottom:1px solid #ccc}
+pre{background:#f4f4f4;padding:.6em;overflow:auto;border-left:3px solid #08c}
+pre.out{border-left-color:#2a2;background:#f0f8f0}.syn{font-family:Consolas,monospace;background:#eef;padding:.2em .4em}
+.el{display:none}body.lang-el .el{display:block}body.lang-el .en{display:none}
+nav a{margin-right:.8em}.foot{margin-top:3em;color:#777;font-size:.8em}.bar{float:right}
+.warn{color:#a50}</style><script>function L(l){document.body.className='lang-'+l;try{localStorage.setItem('fblang',l)}catch(e){}}document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fblang');if(s)L(s)}catch(e){}})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--ink:#1d2127;--mut:#5b6472;--acc:#0a6fb5;--line:#e3e7ec;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:52rem;margin:0 auto;padding:0 1.1rem 4rem;color:var(--ink);background:var(--bg);
+ line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+.sitebar{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+ padding:.9rem 0;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sitebar .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.sitebar a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.sitebar a:hover{color:var(--acc)}
+.sitebar .sp{margin-left:auto}
+h1{border-bottom:2px solid var(--acc);padding-bottom:.3rem;font-size:1.9rem;letter-spacing:-.02em}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.25rem;
+ scroll-margin-top:1rem}
+a{color:var(--acc)}
+pre{background:#f6f8fa;padding:.75rem .9rem;overflow:auto;border-left:3px solid var(--acc);
+ border-radius:0 4px 4px 0;font-size:.9rem;line-height:1.5}
+pre.out{border-left-color:#2a9d4a;background:#f2faf4}
+.syn{font-family:ui-monospace,Consolas,monospace;background:#eef3f8;padding:.15em .45em;
+ border-radius:3px;font-size:.9rem}
+.bar{float:right;font-size:.9rem}
+.foot{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+nav a{margin-right:.8rem}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}.sitebar .sp{margin-left:0;width:100%}}
+</style>
+<script>try{var s=localStorage.getItem('fblang');if(s)document.documentElement.setAttribute('data-l',s)}catch(e){}</script>
+</head><body class="lang-en">
+<div class="sitebar"><a class="brand" href="../">Freedom BASIC</a>
+<a href="../">Home</a><a href="./">Help</a>
+<a href="https://github.com/FreedomBasic/freedombasic/releases">Download</a>
+<a href="https://discord.gg/PyZCR5UdXD">Discord</a>
+<span class="sp"></span><a href="#" onclick="L('en');return false">English</a>
+<a href="#" onclick="L('el');return false">Ελληνικά</a></div><h1>Sprites</h1><h2 id="addsprite">ADDSPRITE</h2><p><span class="syn">PRINT #g, &quot;addsprite name bmpname&quot;</span></p><div class="en"><p>Creates a sprite called name from a loaded image.</p></div><div class="el"><p>Δημιουργεί sprite με όνομα name από μια φορτωμένη εικόνα.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill white&quot;
+print #g, &quot;getbmp a 0 0 8 8&quot;
+bmpsave &quot;a&quot;, &quot;sp.bmp&quot;
+loadbmp &quot;q&quot;, &quot;sp.bmp&quot;
+print #g, &quot;addsprite s q&quot;
+print #g, &quot;spritexy s 10 20&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="drawsprites">DRAWSPRITES</h2><p><span class="syn">PRINT #g, &quot;drawsprites&quot;</span></p><div class="en"><p>Draws all sprites and applies their movement.</p></div><div class="el"><p>Σχεδιάζει όλα τα sprites και εφαρμόζει την κίνησή τους.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill white&quot;
+print #g, &quot;getbmp a 0 0 8 8&quot;
+bmpsave &quot;a&quot;, &quot;sp.bmp&quot;
+loadbmp &quot;q&quot;, &quot;sp.bmp&quot;
+print #g, &quot;addsprite s q&quot;
+print #g, &quot;drawsprites&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="removesprite">REMOVESPRITE</h2><p><span class="syn">PRINT #g, &quot;removesprite name&quot;</span></p><div class="en"><p>Deletes a sprite.</p></div><div class="el"><p>Διαγράφει ένα sprite.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill white&quot;
+print #g, &quot;getbmp a 0 0 8 8&quot;
+bmpsave &quot;a&quot;, &quot;sp.bmp&quot;
+loadbmp &quot;q&quot;, &quot;sp.bmp&quot;
+print #g, &quot;addsprite s q&quot;
+print #g, &quot;removesprite s&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="spritecollides">SPRITECOLLIDES</h2><p><span class="syn">PRINT #g, &quot;spritecollides name var$&quot;</span></p><div class="en"><p>Puts in var$ the names of the sprites that overlap this sprite.</p></div><div class="el"><p>Βάζει στο var$ τα ονόματα των sprites που επικαλύπτουν αυτό το sprite.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill white&quot;
+print #g, &quot;getbmp a 0 0 8 8&quot;
+bmpsave &quot;a&quot;, &quot;sp.bmp&quot;
+loadbmp &quot;q&quot;, &quot;sp.bmp&quot;
+print #g, &quot;addsprite s q&quot;
+print #g, &quot;addsprite t q&quot;
+print #g, &quot;spritexy s 10 10&quot;
+print #g, &quot;spritexy t 12 12&quot;
+print #g, &quot;spritecollides s c$&quot;
+print c$
+print &quot;drawn&quot;</pre><pre class="out">t
+drawn</pre><h2 id="spritemovexy">SPRITEMOVEXY</h2><p><span class="syn">PRINT #g, &quot;spritemovexy name dx dy&quot;</span></p><div class="en"><p>Gives the sprite a velocity. The sprite only moves when DRAWSPRITES is called.</p></div><div class="el"><p>Δίνει στο sprite ταχύτητα. Το sprite κινείται μόνο όταν κληθεί το DRAWSPRITES.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill white&quot;
+print #g, &quot;getbmp a 0 0 8 8&quot;
+bmpsave &quot;a&quot;, &quot;sp.bmp&quot;
+loadbmp &quot;q&quot;, &quot;sp.bmp&quot;
+print #g, &quot;addsprite s q&quot;
+print #g, &quot;spritemovexy s 2 1&quot;
+print #g, &quot;drawsprites&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="spriteorient">SPRITEORIENT</h2><p><span class="syn">PRINT #g, &quot;spriteorient name rotate90|rotate180|rotate270|normal&quot;</span></p><div class="en"><p>Rotates or flips a sprite.</p></div><div class="el"><p>Περιστρέφει ή αναστρέφει ένα sprite.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill white&quot;
+print #g, &quot;getbmp a 0 0 8 8&quot;
+bmpsave &quot;a&quot;, &quot;sp.bmp&quot;
+loadbmp &quot;q&quot;, &quot;sp.bmp&quot;
+print #g, &quot;addsprite s q&quot;
+print #g, &quot;spriteorient s rotate90&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="spriteround">SPRITEROUND</h2><p><span class="syn">PRINT #g, &quot;spriteround name&quot; / #g spriteround(&quot;name&quot;)</span></p><div class="en"><p>Makes the collision shape of a sprite circular. Two sprites collide as circles only when both are round (as measured in genuine Liberty BASIC). With `spritescale` the sprite is drawn and collides at the scaled size, and centered sprites stay centered. Linux has spritescale and spriteround since 2026-11-18, like Windows.</p></div><div class="el"><p>Κάνει κυκλικό το σχήμα σύγκρουσης ενός sprite. Δύο sprites συγκρούονται ως κύκλοι μόνο όταν είναι και τα δύο στρογγυλά (όπως μετρήθηκε στο γνήσιο Liberty BASIC). Με το `spritescale` το sprite σχεδιάζεται και συγκρούεται στο μεγέθυνσμένο/σμικρυμένο μέγεθος και τα κεντραρισμένα sprites μένουν κεντραρισμένα. Το Linux έχει spritescale και spriteround από 18-11-2026, όπως τα Windows.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;down; fill white; color red; backcolor red; circlefilled 20; getbmp b 0 0 40 40&quot;
+print #g, &quot;addsprite hero b&quot;
+print #g, &quot;spritescale hero 50&quot;
+print #g, &quot;spriteround hero&quot;
+wait</pre><p class="warn"><i>Not run in the automatic check: needs a window</i></p><h2 id="spritescale">SPRITESCALE</h2><p><span class="syn">PRINT #g, &quot;spritescale name percent&quot;</span></p><div class="en"><p>Sets the size of a sprite as a percentage (100 = normal).</p></div><div class="el"><p>Ορίζει το μέγεθος ενός sprite ως ποσοστό (100 = κανονικό).</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill white&quot;
+print #g, &quot;getbmp a 0 0 8 8&quot;
+bmpsave &quot;a&quot;, &quot;sp.bmp&quot;
+loadbmp &quot;q&quot;, &quot;sp.bmp&quot;
+print #g, &quot;addsprite s q&quot;
+print #g, &quot;spritescale s 200&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="spritevisible">SPRITEVISIBLE</h2><p><span class="syn">PRINT #g, &quot;spritevisible name on|off&quot;</span></p><div class="en"><p>Shows or hides a sprite.</p></div><div class="el"><p>Εμφανίζει ή κρύβει ένα sprite.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill white&quot;
+print #g, &quot;getbmp a 0 0 8 8&quot;
+bmpsave &quot;a&quot;, &quot;sp.bmp&quot;
+loadbmp &quot;q&quot;, &quot;sp.bmp&quot;
+print #g, &quot;addsprite s q&quot;
+print #g, &quot;spritevisible s off&quot;
+print &quot;drawn&quot;</pre><pre class="out">drawn</pre><h2 id="spritexy_spritexy_q">SPRITEXY / SPRITEXY?</h2><p><span class="syn">PRINT #g, &quot;spritexy name x y&quot; / &quot;spritexy? name x y&quot;</span></p><div class="en"><p>spritexy puts the sprite at x y. spritexy? reads its position into the variables x and y.</p></div><div class="el"><p>Το spritexy βάζει το sprite στο x y. Το spritexy? διαβάζει τη θέση του στις μεταβλητές x και y.</p></div><pre>nomainwin
+open &quot;g&quot; for graphics as #g
+print #g, &quot;fill white&quot;
+print #g, &quot;getbmp a 0 0 8 8&quot;
+bmpsave &quot;a&quot;, &quot;sp.bmp&quot;
+loadbmp &quot;q&quot;, &quot;sp.bmp&quot;
+print #g, &quot;addsprite s q&quot;
+print #g, &quot;spritexy s 10 20&quot;
+print #g, &quot;spritexy? s x y&quot;
+print x; &quot; &quot;; y
+print &quot;drawn&quot;</pre><pre class="out">10 20
+drawn</pre>
+<div class="foot">Freedom Basic help - build 698 - generated 2026-12-30</div></body></html>
